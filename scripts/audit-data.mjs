@@ -147,7 +147,7 @@ try {
       if (!files.some((f) => f.startsWith(chunkPrefix) && f.endsWith('.js'))) {
         fail(`Expected lazy chunk "${chunkPrefix}-*.js" not emitted in dist/assets`);
       }
-      if (indexHtml.includes(chunkPrefix)) {
+      if (indexHtml.includes(`assets/${chunkPrefix}-`)) {
         fail(`Lazy chunk "${chunkPrefix}" leaked into dist/index.html cold load!`);
       }
     }
