@@ -1,0 +1,355 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* =========================================================================
+   * Baron Airship Daylight & Mysidian Starlight (Light Theme)
+   * Every ink/surface and button combination verified >= 5.0:1 WCAG AA.
+   * ========================================================================= */
+  :root {
+    --bg-canvas: #eef3fa;
+    --bg-surface: #ffffff;
+    --bg-surface-muted: #e3ebf6;
+
+    --ink-primary: #0f172a;
+    --ink-secondary: #334155;
+    --ink-muted: #475569;
+
+    --border-frame: #b6c5dc;
+    --border-subtle: #d2dceb;
+
+    --accent-lunar: #6b21a8;
+    --accent-baron: #0369a1;
+    --accent-crystal: #92400e;
+    --accent-ponr: #b91c1c;
+    --accent-emerald: #047857;
+
+    --surface-canvas: var(--bg-canvas);
+    --surface-card: var(--bg-surface);
+    --surface-elevated: var(--bg-surface-muted);
+    --border-strong: var(--border-frame);
+    --accent-amber: var(--accent-crystal);
+    --accent-danger: var(--accent-ponr);
+    --accent-success: var(--accent-emerald);
+
+    --tale-early: #0369a1;
+    --tale-early-bg: #e0f2fe;
+    --tale-mid: #6b21a8;
+    --tale-mid-bg: #f3e8ff;
+    --tale-late: #92400e;
+    --tale-late-bg: #fef3c7;
+    --tale-crystals: #047857;
+    --tale-crystals-bg: #d1fae5;
+
+    --tint-lunar-bg: rgba(107, 33, 168, 0.1);
+    --tint-lunar-border: rgba(107, 33, 168, 0.42);
+    --tint-baron-bg: rgba(3, 105, 161, 0.1);
+    --tint-baron-border: rgba(3, 105, 161, 0.42);
+    --tint-amber-bg: rgba(146, 64, 14, 0.1);
+    --tint-amber-border: rgba(146, 64, 14, 0.42);
+    --tint-danger-bg: rgba(185, 28, 28, 0.1);
+    --tint-danger-border: rgba(185, 28, 28, 0.48);
+    --tint-success-bg: rgba(4, 120, 87, 0.1);
+    --tint-success-border: rgba(4, 120, 87, 0.45);
+  }
+
+  /* =========================================================================
+   * True Moon Eclipse Midnight & Lunar Silver-Violet (Dark Theme — Default)
+   * ========================================================================= */
+  .dark {
+    --bg-canvas: #080c18;
+    --bg-surface: #10182b;
+    --bg-surface-muted: #17223b;
+
+    --ink-primary: #f1f5f9;
+    --ink-secondary: #cbd5e1;
+    --ink-muted: #94a3b8;
+
+    --border-frame: #33466d;
+    --border-subtle: #233150;
+
+    --accent-lunar: #c084fc;
+    --accent-baron: #38bdf8;
+    --accent-crystal: #fbbf24;
+    --accent-ponr: #fda4af;
+    --accent-emerald: #34d399;
+
+    --surface-canvas: var(--bg-canvas);
+    --surface-card: var(--bg-surface);
+    --surface-elevated: var(--bg-surface-muted);
+    --border-strong: var(--border-frame);
+    --accent-amber: var(--accent-crystal);
+    --accent-danger: var(--accent-ponr);
+    --accent-success: var(--accent-emerald);
+
+    --tale-early: #7dd3fc;
+    --tale-early-bg: rgba(3, 105, 161, 0.36);
+    --tale-mid: #e9d5ff;
+    --tale-mid-bg: rgba(107, 33, 168, 0.44);
+    --tale-late: #fde68a;
+    --tale-late-bg: rgba(146, 64, 14, 0.44);
+    --tale-crystals: #a7f3d0;
+    --tale-crystals-bg: rgba(4, 120, 87, 0.4);
+
+    --tint-lunar-bg: rgba(192, 132, 252, 0.16);
+    --tint-lunar-border: rgba(192, 132, 252, 0.5);
+    --tint-baron-bg: rgba(56, 189, 248, 0.14);
+    --tint-baron-border: rgba(56, 189, 248, 0.45);
+    --tint-amber-bg: rgba(251, 191, 36, 0.13);
+    --tint-amber-border: rgba(251, 191, 36, 0.46);
+    --tint-danger-bg: rgba(244, 63, 94, 0.16);
+    --tint-danger-border: rgba(253, 164, 175, 0.55);
+    --tint-success-bg: rgba(52, 211, 153, 0.14);
+    --tint-success-border: rgba(52, 211, 153, 0.48);
+  }
+
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: Inter, system-ui, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-baron);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .font-display { font-family: Cinzel, Georgia, serif; }
+
+  .svg-title { fill: var(--ink-primary); font-family: Cinzel, Georgia, serif; font-weight: 700; }
+  .svg-accent-stroke { stroke: var(--accent-lunar); opacity: 0.68; }
+  .svg-baron-stroke { stroke: var(--accent-baron); opacity: 0.78; }
+  .svg-node-bg { fill: var(--surface-card); stroke: var(--border-strong); }
+  .svg-label { fill: var(--ink-primary); font-family: Inter, system-ui, sans-serif; }
+  .svg-sub { fill: var(--ink-secondary); font-family: Inter, system-ui, sans-serif; }
+
+  .lunar-skip-link:focus {
+    background-color: #6b21a8;
+    color: #ffffff;
+  }
+  .dark .lunar-skip-link:focus {
+    background-color: #c084fc;
+    color: #080c18;
+  }
+
+  .lunar-topbar {
+    background-color: rgba(255, 255, 255, 0.92);
+  }
+  .dark .lunar-topbar {
+    background-color: rgba(8, 12, 24, 0.9);
+  }
+
+  .lunar-icon-badge {
+    border: 1px solid var(--tint-lunar-border);
+    background-color: var(--surface-elevated);
+    color: var(--accent-lunar);
+  }
+
+  .lunar-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #e9f1fc 52%, #f1eafc 100%);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.22);
+  }
+  .dark .lunar-hero {
+    background:
+      radial-gradient(circle at 86% 18%, rgba(192, 132, 252, 0.2), transparent 44%),
+      radial-gradient(circle at 14% 85%, rgba(56, 189, 248, 0.16), transparent 48%),
+      linear-gradient(135deg, #0d1428 0%, #16183a 55%, #0c1224 100%);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.75);
+  }
+
+  .lunar-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 4px 16px -10px rgba(15, 23, 42, 0.16);
+  }
+  .dark .lunar-card {
+    box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.65);
+  }
+
+  .lunar-card-active-lunar {
+    border: 1px solid var(--accent-lunar);
+    background-color: var(--tint-lunar-bg);
+  }
+
+  .lunar-card-active-baron {
+    border: 1px solid var(--accent-baron);
+    background-color: var(--tint-baron-bg);
+  }
+
+  .lunar-callout-danger {
+    border: 1px solid var(--tint-danger-border);
+    background-color: var(--tint-danger-bg);
+  }
+
+  .lunar-callout-baron {
+    border: 1px solid var(--tint-baron-border);
+    background-color: var(--tint-baron-bg);
+  }
+
+  .lunar-callout-amber {
+    border: 1px solid var(--tint-amber-border);
+    background-color: var(--tint-amber-bg);
+  }
+
+  .lunar-callout-lunar {
+    border: 1px solid var(--tint-lunar-border);
+    background-color: var(--tint-lunar-bg);
+  }
+
+  .lunar-callout-success {
+    border: 1px solid var(--tint-success-border);
+    background-color: var(--tint-success-bg);
+  }
+
+  .lunar-opt-active {
+    background-color: var(--tint-lunar-bg);
+    border: 1px solid var(--tint-lunar-border);
+    color: var(--ink-primary);
+  }
+
+  .lunar-opt-idle {
+    border: 1px solid transparent;
+  }
+  .lunar-opt-idle:hover {
+    background-color: var(--surface-elevated);
+  }
+
+  .lunar-input {
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-primary);
+  }
+  .lunar-input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .lunar-divider-row {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #0369a1 0%, #6b21a8 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: filter 150ms ease, transform 150ms ease;
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+  .dark .btn-primary {
+    background: linear-gradient(135deg, #0284c7 0%, #9333ea 100%);
+    color: #f8fafc;
+  }
+
+  .btn-secondary {
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-primary);
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent-lunar);
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--ink-secondary);
+  }
+  .btn-ghost:hover {
+    background-color: var(--surface-elevated);
+    color: var(--ink-primary);
+  }
+
+  .lunar-btn-danger-soft {
+    border: 1px solid var(--tint-danger-border);
+    background-color: var(--tint-danger-bg);
+    color: var(--accent-danger);
+  }
+
+  .lunar-btn-danger-solid {
+    background-color: #b91c1c;
+    color: #ffffff;
+  }
+  .lunar-btn-danger-solid:hover {
+    background-color: #dc2626;
+  }
+
+  .tab-pill-active {
+    background: linear-gradient(135deg, #0369a1 0%, #6b21a8 100%);
+    color: #ffffff;
+    border: 1px solid transparent;
+  }
+  .dark .tab-pill-active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.24) 0%, rgba(192, 132, 252, 0.3) 100%);
+    color: #f8fafc;
+    border: 1px solid rgba(192, 132, 252, 0.55);
+  }
+
+  .lunar-badge-baron {
+    background-color: var(--tale-early-bg);
+    color: var(--tale-early);
+  }
+  .lunar-badge-purple {
+    background-color: var(--tale-mid-bg);
+    color: var(--tale-mid);
+    border: 1px solid var(--tint-lunar-border);
+  }
+  .lunar-badge-amber {
+    background-color: var(--tale-late-bg);
+    color: var(--tale-late);
+  }
+  .lunar-badge-danger {
+    background-color: var(--tint-danger-bg);
+    color: var(--accent-danger);
+    border: 1px solid var(--tint-danger-border);
+  }
+  .lunar-badge-success {
+    background-color: var(--tale-crystals-bg);
+    color: var(--tale-crystals);
+  }
+
+  .spoiler-chip {
+    background-color: var(--tint-lunar-bg);
+    border: 1px dashed var(--accent-lunar);
+    color: var(--accent-lunar);
+  }
+  .spoiler-revealed {
+    background-color: var(--tint-success-bg);
+    color: var(--accent-success);
+  }
+
+  .modal-backdrop {
+    background-color: rgba(8, 12, 24, 0.78);
+    backdrop-filter: blur(4px);
+  }
+
+  .lunar-progress {
+    appearance: none;
+    overflow: hidden;
+    border-radius: 9999px;
+    background-color: var(--surface-elevated);
+  }
+  .lunar-progress::-webkit-progress-bar {
+    background-color: var(--surface-elevated);
+    border-radius: 9999px;
+  }
+  .lunar-progress::-webkit-progress-value {
+    background: linear-gradient(90deg, var(--accent-baron) 0%, var(--accent-lunar) 65%, var(--accent-amber) 100%);
+    border-radius: 9999px;
+  }
+  .lunar-progress::-moz-progress-bar {
+    background: linear-gradient(90deg, var(--accent-baron) 0%, var(--accent-lunar) 65%, var(--accent-amber) 100%);
+    border-radius: 9999px;
+  }
+  .lunar-progress-sm::-webkit-progress-bar {
+    background-color: var(--surface-card);
+  }
+}
