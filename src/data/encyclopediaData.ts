@@ -633,7 +633,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     id: 'be-gil-bird',
     name: 'Gil Bird',
     taleLabels: ["4. Palom's Tale", "7. Edward's Tale"],
-    location: '2D Challenge Dungeons (Edward’s in all 4 phases; Palom’s Mountain Floor under Full Moon)',
+    location: '2D/PSP Challenge Dungeons (Edward’s: New = 2F Left Corridor, Waxing = 2F Tower in front of right elevator, Full = 4F Boss Room, Waning = 4F Tower in front of right elevator; Palom’s Mountain Floor under Full Moon)',
     category: 'Rare Moon Spawn',
     moonPhase: 'full',
     weaknesses: 'Fast burst before it flees',
@@ -671,7 +671,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     category: 'Superboss',
     weaknesses: 'Lightning (Lv 99 3D Superboss)',
     dropsOrSteal: "Hero's Shield ('Bodacious Aegis')",
-    tactics: 'Use Shell, Haste and Adamant, Pink or Blue Armor to survive Tidal Wave. Attack with Dualcast Thundaga or Bands that can deal more than 9,999 damage.',
+    tactics: 'In the 3D Remake it has well over 100,000 HP (roughly 110,000–215,000 HP, far above 2D’s 75,000 HP; ignore any online table listing 1 HP). Use Shell, Haste and Adamant, Pink or Blue Armor to survive Tidal Wave, and attack with Dualcast Thundaga or Bands that can deal more than 9,999 damage.',
     edition: '3d-only',
   },
   {

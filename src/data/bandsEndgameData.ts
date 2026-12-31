@@ -626,7 +626,7 @@ export const SUPERBOSSES: SuperbossEntry[] = [
     unlockOrRequirement: 'Open the guarded chest on Depths B11.',
     reward: "Hero's Shield (DEF 10, M.DEF 10, +5 all stats, +45% Evade — 'Bodacious Aegis' achievement)",
     keyMechanics: [
-      'Exact 3D HP is not confirmed. One table lists 1 HP, which does not match this fight. Prepare for a long battle.',
+      'In the 3D Remake, Lunar Leviathan has well over 100,000 HP (surviving a 99,999 hit plus follow-up spells before falling to a second 99,999 hit — roughly 110,000–215,000 HP, far above 2D’s 75,000 HP). Ignore any online table listing 1 HP and prepare for a long battle.',
       'At Lv. 99, Lunar Leviathan hits the whole party with Tidal Wave. Use Zeus’s Wrath or Heavenly Wrath right away to interrupt its opening attack.',
       'Use Dualcast Thundaga, Lightning summons such as Ramuh or Bands that can deal more than 9,999 damage.',
       'Keep Shell and Haste up and heal with Curaja. Adamant, Blue or Pink Armor helps reduce incoming damage.',

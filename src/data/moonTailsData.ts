@@ -19,7 +19,7 @@ export const MOON_PHASES: MoonPhaseInfo[] = [
     storyTriggers: [
       "Edward's Tale: Collect hidden Silver Tail #1 from the boulder inside Antlion's Den.",
       "Edge's Tale: Gekkou's solo infiltration at Impact Crater / Fabul runs under New Moon.",
-      'Rare encounters: Red Dragon (Red Tail), Behemoth (Purple Tail), Ebony Dragon (Ebony Tail) and Gil Bird (Edward’s 2D Challenge Dungeon, West Passage 2F).',
+      'Rare encounters: Red Dragon (Red Tail), Behemoth (Purple Tail), Ebony Dragon (Ebony Tail) and Gil Bird (Edward’s 2D/PSP Challenge Dungeon, 2F Left Corridor).',
     ],
     tacticalSummary:
       'New Moon boosts Jump, Aim, Big Throw, Ninjutsu, Bardsong, Tenketsu and Bands based on these abilities. White Magic healing is 25% weaker, so keep healing items ready.',
@@ -36,7 +36,7 @@ export const MOON_PHASES: MoonPhaseInfo[] = [
     storyTriggers: [
       "Rydia's Tale (2D): Quarto Puppets spawn in the empty Agart Mine B4 room for Mythril Bolt & Nut.",
       "Edge's Tale: Izayoi's Tower of Trials runs in Waxing Moon — premier Cockatrice summon drop farm.",
-      'Rare encounters: White Dragon (White Tail), Shadow Dragon (Black Tail) and Gil Bird (Edward’s 2D Challenge Dungeon, Tower 2F East).',
+      'Rare encounters: White Dragon (White Tail), Shadow Dragon (Black Tail) and Gil Bird (Edward’s 2D/PSP Challenge Dungeon, 2F Tower in front of right elevator).',
     ],
     tacticalSummary:
       'Choose Waxing Moon when you need stronger healing. Divine Heal casts Curaja, and weaker Black Magic makes it easier to deal small amounts of damage when trying to rescue Shiva or Ramuh.',
@@ -52,7 +52,7 @@ export const MOON_PHASES: MoonPhaseInfo[] = [
     divineHealEffect: 'Curaga + Shell (party)',
     storyTriggers: [
       "Edward's Tale (MANDATORY): Must be Full Moon inside Antlion's Den to obtain the Sand Pearl!",
-      'Rare encounters: Thunder Dragon (Blue Tail), Flan Princess (Pink Tail), Gold Dragon (Gold Tail) and Gil Bird (Palom’s 2D Challenge Dungeon or Edward’s Boss Room 4F).',
+      'Rare encounters: Thunder Dragon (Blue Tail), Flan Princess (Pink Tail), Gold Dragon (Gold Tail) and Gil Bird (Palom’s 2D Challenge Dungeon or Edward’s 2D/PSP 4F Boss Room).',
     ],
     tacticalSummary:
       'Use this phase for stronger Black Magic from Palom, Rydia, [[SPOILER:Man in Black|Golbez]] and Leonora, or Bands such as Infinity, Tri-disaster and Particle Bomb. Attack and Kick are 25% weaker.',
@@ -68,7 +68,7 @@ export const MOON_PHASES: MoonPhaseInfo[] = [
     divineHealEffect: 'Curaga + Protect (party)',
     storyTriggers: [
       "Ceodore's Tale: Strengthens physical Awaken bursts if entered on Waning Moon.",
-      'Rare encounters: Gray Coeurl (Gray Tail), Green Dragon (Green Tail) and Gil Bird (Edward’s 2D Challenge Dungeon, Tower 4F).',
+      'Rare encounters: Gray Coeurl (Gray Tail), Green Dragon (Green Tail) and Gil Bird (Edward’s 2D/PSP Challenge Dungeon, 4F Tower in front of right elevator).',
     ],
     tacticalSummary:
       'Attack and Kick are 25% stronger, so use weapon-based Bands like Final Fantasy, Sky Grinder, Advanced Blade or Sword and Fist. Equip Limit Ring if you want to hit for more than 9,999 damage.',
@@ -153,7 +153,7 @@ export const MOON_RARE_SPAWNS: MoonRareSpawn[] = [
     id: 'mrs-gil-bird-new',
     enemyName: 'Gil Bird',
     moonPhase: 'new',
-    taleLocation: "Edward's Challenge Dungeon — West Passage 2F",
+    taleLocation: "Edward's Challenge Dungeon (2D/PSP) — 2F Left Corridor",
     crystalsLocation: 'N/A (2D Challenge Dungeon only)',
     dropName: 'Gil Bird Egg / High Gil',
     appliesTo: '2d-only',
@@ -192,7 +192,7 @@ export const MOON_RARE_SPAWNS: MoonRareSpawn[] = [
     id: 'mrs-gil-bird-waxing',
     enemyName: 'Gil Bird',
     moonPhase: 'waxing',
-    taleLocation: "Edward's Challenge Dungeon — Tower 2F East",
+    taleLocation: "Edward's Challenge Dungeon (2D/PSP) — 2F Tower (in front of right elevator)",
     crystalsLocation: 'N/A (2D Challenge Dungeon only)',
     dropName: 'Gil Bird Egg / High Gil',
     appliesTo: '2d-only',
@@ -230,7 +230,7 @@ export const MOON_RARE_SPAWNS: MoonRareSpawn[] = [
     id: 'mrs-gil-bird-full',
     enemyName: 'Gil Bird',
     moonPhase: 'full',
-    taleLocation: "Palom's Challenge Dungeon (Mountain Floor, 9,999 gil) or Edward's Challenge Dungeon (Boss Room 4F)",
+    taleLocation: "Palom's Challenge Dungeon (2D Mountain Floor, 9,999 gil) or Edward's Challenge Dungeon (2D/PSP — 4F Boss Room)",
     crystalsLocation: 'N/A (2D Challenge Dungeon only)',
     dropName: '9,999 Gil / Gil Bird Egg',
     appliesTo: '2d-only',
@@ -254,6 +254,15 @@ export const MOON_RARE_SPAWNS: MoonRareSpawn[] = [
     dropName: 'Green Tail',
     appliesTo: 'both',
     note: 'Start with this tail in 3D. Trade it for Rare Band V2, then equip that and four regular Rare Bands to find later tails more easily.',
+  },
+  {
+    id: 'mrs-gil-bird-waning',
+    enemyName: 'Gil Bird',
+    moonPhase: 'waning',
+    taleLocation: "Edward's Challenge Dungeon (2D/PSP) — 4F Tower (in front of right elevator)",
+    crystalsLocation: 'N/A (2D Challenge Dungeon only)',
+    dropName: 'Gil Bird Egg / High Gil',
+    appliesTo: '2d-only',
   },
 ];
 
