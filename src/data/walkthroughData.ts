@@ -1476,6 +1476,8 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
         'Depths compressed to 13 floors (Bahamut on B4); Developers’ Office removed from ??? (cannot trade LLHs for Discovery Books), though Lustful Lali-Ho #8 is still on the 2nd floor bed.',
       psp2d:
         'Full 29-floor Depths (Bahamut on B20) packed with retro FF I–VI bosses. ??? still houses the hidden Developers’ Office and post-clear Challengingway (Lost Babil).',
+      wiiware2d:
+        'Full 29-floor Depths (Bahamut on B20) with the retro bosses and the hidden Developers’ Office in ???. Lost Babil and Challengingway are exclusive to PSP.',
     },
     tags: ['Base Story', 'Permanent Missable', 'Postgame'],
     summary:

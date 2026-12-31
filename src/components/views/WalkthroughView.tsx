@@ -318,7 +318,7 @@ export function WalkthroughView({
                   <div className="mt-2 grid gap-2 text-xs text-[var(--ink-secondary)] sm:grid-cols-2">
                     <p>
                       <strong className="text-[var(--ink-primary)]">Weaknesses:</strong>{' '}
-                      {stop.boss.weaknesses}
+                      <SpoilerText text={stop.boss.weaknesses} spoilerSafe={spoilerSafe} />
                     </p>
                     <p>
                       <strong className="text-[var(--ink-primary)]">Moon Phase:</strong>{' '}
