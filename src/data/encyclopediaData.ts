@@ -671,7 +671,7 @@ export const BESTIARY_ENTRIES: BestiaryEntry[] = [
     category: 'Superboss',
     weaknesses: 'Lightning (Lv 99 3D Superboss)',
     dropsOrSteal: "Hero's Shield ('Bodacious Aegis')",
-    tactics: 'In the 3D Remake it has well over 100,000 HP (roughly 110,000–215,000 HP, far above 2D’s 75,000 HP; ignore any online table listing 1 HP). Use Shell, Haste and Adamant, Pink or Blue Armor to survive Tidal Wave, and attack with Dualcast Thundaga or Bands that can deal more than 9,999 damage.',
+    tactics: 'The 3D version can survive a 99,999-damage hit. Use Shell, Haste and Adamant, Pink or Blue Armor to survive Tidal Wave, and attack with Dualcast Thundaga or Bands that can deal more than 9,999 damage.',
     edition: '3d-only',
   },
   {
