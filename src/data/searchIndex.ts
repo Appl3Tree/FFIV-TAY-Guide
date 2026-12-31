@@ -103,6 +103,8 @@ function buildCoreSearchDocs(): SearchDoc[] {
           stop.summary,
           stop.moonTip ?? '',
           stop.cutoffWarning ?? '',
+          ...(stop.systemIntros ?? []).map((intro) => intro.title),
+          stop.bonusRoute?.title ?? '',
           pickupText,
           enemyText,
           bossText,
@@ -159,7 +161,7 @@ function buildCoreSearchDocs(): SearchDoc[] {
       badge = 'Superboss';
     } else if (item.category === 'achievement') {
       tab = 'achievements';
-      badge = 'Trophy';
+      badge = 'Achievement';
     }
 
     const rawTitle =
@@ -173,7 +175,7 @@ function buildCoreSearchDocs(): SearchDoc[] {
         id: `search-trk-${item.id}`,
         rawTitle,
         rawSpoilerSafeTitle,
-        rawSubtitle: item.missable ? 'Missable collectible / milestone' : `${badge} checklist item`,
+        rawSubtitle: item.missable ? 'Can be missed' : badge,
         tab,
         targetId: item.id,
         rawKeywords: `${item.label}${extraKeywords} ${item.category} ${item.taleId ?? ''}`,
@@ -209,7 +211,7 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
         createSearchDoc({
           id: `search-moon-${phase.id}`,
           rawTitle: phase.name,
-          rawSubtitle: `ATK ${phase.attackMod} • Skill ${phase.skillMod} • White ${phase.whiteMagicMod} • Black ${phase.blackMagicMod}`,
+          rawSubtitle: `Attack ${phase.attackMod} • Special abilities ${phase.skillMod} • White Magic ${phase.whiteMagicMod} • Black Magic ${phase.blackMagicMod}`,
           tab: 'moon-tails',
           targetId: phase.id,
           rawKeywords: [phase.name, phase.divineHealEffect, phase.tacticalSummary, ...phase.storyTriggers].join(' '),
@@ -261,7 +263,7 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
         createSearchDoc({
           id: `search-band-${band.id}`,
           rawTitle: band.name,
-          rawSubtitle: `${band.members.join(' + ')} • ${band.mpCost} MP${band.breaksDamageLimit ? ' • BDL' : ''}`,
+          rawSubtitle: `${band.members.join(' + ')} • ${band.mpCost} MP${band.breaksDamageLimit ? ' • Breaks 9,999 cap' : ''}`,
           tab: 'bands',
           targetId: band.id,
           rawKeywords: [band.name, ...band.members, band.commands2d, band.effect, band.recommendedFor, band.tier].join(
@@ -279,14 +281,14 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
           rawTitle: boss.id === 'sb-creator' ? 'Final Boss: The Creator (Bottommost Depths)' : boss.name,
           rawSpoilerSafeTitle:
             boss.id === 'sb-creator' ? 'Final Boss (Bottommost Depths)' : (boss.spoilerAlias ?? boss.name),
-          rawSubtitle: `${boss.location} • ${boss.hpVerified}`,
+          rawSubtitle: boss.hpVerified ? `${boss.location} • ${boss.hpVerified}` : boss.location,
           tab: 'endgame',
           targetId: boss.id,
           rawKeywords: [
             boss.name,
             boss.spoilerAlias ?? '',
             boss.location,
-            boss.hpVerified,
+            boss.hpVerified ?? '',
             boss.unlockOrRequirement,
             boss.reward,
             boss.recommendedParty,
@@ -384,7 +386,7 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
         createSearchDoc({
           id: `search-ach-ext-${ach.id}`,
           rawTitle: `#${ach.number} ${ach.name}`,
-          rawSubtitle: `${ach.category} • ${ach.requirement}`,
+          rawSubtitle: `${ach.category === 'Meta' ? 'Overall' : ach.category} • ${ach.requirement}`,
           tab: 'achievements',
           targetId: ach.id,
           rawKeywords: [ach.name, ach.requirement, ach.category, ach.tip].join(' '),

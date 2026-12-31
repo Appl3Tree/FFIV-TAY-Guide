@@ -25,15 +25,15 @@ export function TenTalesConvergenceSchematic({
     badge: string;
     accent: string;
   }[] = [
-    { id: 'ceodore', label: "1. Ceodore's Tale", sub: 'Baron · Mist Cave', x: 18, y: 54, badge: 'LLH #1 · Blue Tail', accent: 'var(--accent-baron)' },
-    { id: 'rydia', label: "2. Rydia's Tale", sub: 'Sylph · Agart Mine', x: 18, y: 120, badge: 'Sylph · Calca/Brina', accent: 'var(--accent-success)' },
-    { id: 'yang', label: "3. Yang's Tale", sub: 'Fabul · Crater', x: 18, y: 186, badge: 'LLH #2 · Red Tail', accent: 'var(--accent-amber)' },
-    { id: 'palom', label: "4. Palom's Tale", sub: 'Troia · Lodestone', x: 18, y: 252, badge: 'Mindflayer! · LLH #3', accent: 'var(--accent-danger)' },
-    { id: 'edge', label: "5. Edge's Tale", sub: 'Eblan Four · Babil', x: 18, y: 318, badge: is2d ? '2D Survival! · LLH #4' : 'LLH #4 · Cockatrice', accent: 'var(--accent-lunar)' },
+    { id: 'ceodore', label: "1. Ceodore's Tale", sub: 'Baron · Mist Cave', x: 18, y: 54, badge: 'Lali-Ho #1 · Blue Tail', accent: 'var(--accent-baron)' },
+    { id: 'rydia', label: "2. Rydia's Tale", sub: 'Underworld · Agart', x: 18, y: 120, badge: 'Goblin · Calca/Brina', accent: 'var(--accent-success)' },
+    { id: 'yang', label: "3. Yang's Tale", sub: 'Fabul · Crater', x: 18, y: 186, badge: 'Lali-Ho #2 · Red Tail', accent: 'var(--accent-amber)' },
+    { id: 'palom', label: "4. Palom's Tale", sub: 'Troia · Lodestone', x: 18, y: 252, badge: 'Mindflayer! · Lali-Ho #3', accent: 'var(--accent-danger)' },
+    { id: 'edge', label: "5. Edge's Tale", sub: 'Eblan Four · Babil', x: 18, y: 318, badge: is2d ? '2D Survival! · Lali-Ho #4' : 'Lali-Ho #4 · Cockatrice', accent: 'var(--accent-lunar)' },
     { id: 'porom', label: "6. Porom's Tale", sub: 'Mysidia · Ordeals', x: 258, y: 78, badge: 'White Tail · Whale', accent: 'var(--accent-baron)' },
     { id: 'edward', label: "7. Edward's Tale", sub: 'Damcyan · Waterway', x: 258, y: 156, badge: 'Full Moon · Gold Tail', accent: 'var(--accent-amber)' },
-    { id: 'kain', label: kainLabel, sub: 'Kaipo · Mt. Ordeals', x: 258, y: 234, badge: 'LLH #6! · Gray Tail', accent: 'var(--accent-danger)' },
-    { id: 'lunarians', label: "9. Lunarians' Tale", sub: lunariansLead, x: 258, y: 312, badge: 'LLH #7! · Ebony Tail', accent: 'var(--accent-lunar)' },
+    { id: 'kain', label: kainLabel, sub: 'Kaipo · Mt. Ordeals', x: 258, y: 234, badge: 'Lali-Ho #6! · Gray Tail', accent: 'var(--accent-danger)' },
+    { id: 'lunarians', label: "9. Lunarians' Tale", sub: lunariansLead, x: 258, y: 312, badge: 'Lali-Ho #7! · Ebony Tail', accent: 'var(--accent-lunar)' },
   ];
 
   return (
@@ -41,10 +41,10 @@ export function TenTalesConvergenceSchematic({
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-lunar)]">
-            Verified Import &amp; Convergence Schematic
+            How All 10 Tales Connect
           </p>
           <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
-            All 10 Tales → The Crystals Convergence
+            Choose a Tale to Open Its Walkthrough
           </h3>
         </div>
         <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
@@ -60,7 +60,7 @@ export function TenTalesConvergenceSchematic({
         viewBox="0 0 960 398"
         className="h-auto w-full"
         role="group"
-        aria-label="Interactive Ten Tales Convergence Schematic showing Tales 1 through 9 importing into Tale 10 The Crystals"
+        aria-label="Map of the ten tales and how they lead to The Crystals"
       >
         <defs>
           <marker id="tay-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -69,10 +69,10 @@ export function TenTalesConvergenceSchematic({
         </defs>
 
         <text x="18" y="28" className="svg-title" fontSize="12">
-          TALES 1–5 (EARLY ROSTER)
+          TALES 1–5
         </text>
         <text x="258" y="28" className="svg-title" fontSize="12">
-          TALES 6–9 (CONVERGING CAST)
+          TALES 6–9
         </text>
         <text x="530" y="28" className="svg-title" fontSize="12">
           TALE 10: THE CRYSTALS (22-HERO FINALE)
@@ -194,7 +194,7 @@ export function TenTalesConvergenceSchematic({
           <rect x="528" y="194" width="414" height="92" rx="12" className="svg-node-bg" strokeWidth="1.6" />
           <rect x="528" y="194" width="414" height="6" rx="3" fill="var(--accent-danger)" />
           <text x="544" y="219" className="svg-label" fontSize="13" fontWeight="700">
-            10B. True Moon Subterrane (CRITICAL SURVIVAL GATES)
+            10B. True Moon Subterrane (Keep the Party Alive)
           </text>
           <text x="544" y="238" className="svg-sub" fontSize="11">
             • Bring Rydia for Asura &amp; Leviathan · Edge solo vs Rubicante
@@ -229,12 +229,14 @@ export function TenTalesConvergenceSchematic({
             10C. Depths ({is2d ? '29F · B20 Bahamut' : '13F · B4 Bahamut'}) → {finaleBoss}
           </text>
           <text x="544" y="358" className="svg-sub" fontSize="10.6">
-            • Rydia required for Bahamut · ??? Teleport (LLH #8, 11 Tails, Adamant)
+            • Rydia required for Bahamut · ??? Teleport (Lali-Ho #8, 11 Tails, Adamant)
           </text>
           <text x="544" y="374" fill="var(--accent-lunar)" fontSize="9.6" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-            {is2d
-              ? '• Retro FFI–VI Bosses + PSP Lost Babil (500k Gil)'
-              : '• 4 Lunar Eidolons: Dualcast · Ragnarok · Shield · Ultima'}
+            {editionMode === 'psp-2d'
+              ? '• Classic FF I–VI bosses · Lost Babil (500,000 gil)'
+              : editionMode === 'wiiware-2d'
+                ? '• Classic FF I–VI bosses'
+                : '• 4 Lunar Eidolons: Dualcast · Ragnarok · Shield · Ultima'}
           </text>
         </g>
       </svg>

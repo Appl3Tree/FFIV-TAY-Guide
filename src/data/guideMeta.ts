@@ -1,4 +1,4 @@
-import type { EditionMode, MoonPhaseId, NavTabId, TaleId } from '../types/guide';
+import type { EditionMode, MoonPhaseId, NavTabId, SyncStatus, TaleId } from '../types/guide';
 
 export const GUIDE_SLUG = 'ff4-tay';
 export const GUIDE_TITLE = 'Final Fantasy IV: The After Years';
@@ -7,6 +7,15 @@ export const GUIDE_SUBTITLE = 'True Moon 100% Companion — 3D Remake & 2D Compl
 export const STORAGE_KEY = 'ff4tayGuide.state.v2';
 export const THEME_STORAGE_KEY = 'ff4tayGuide.theme';
 export const COMPANION_STORAGE_KEY = 'ff-guides:companion:ff4-tay';
+
+export const SYNC_STATUS_LABELS: Record<SyncStatus, string> = {
+  'local-only': 'Saved on this device',
+  idle: 'Ready to sync',
+  syncing: 'Syncing progress…',
+  synced: 'Saved to your cloud account',
+  conflict: 'Choose which progress to keep',
+  error: 'Not synced',
+};
 
 export const TALE_META: {
   id: TaleId;
@@ -28,7 +37,7 @@ export const TALE_META: {
     spoilerLead: 'Ceodore & Kain',
     bestiary3dCount: 54,
     hasLustfulLaliHo: true,
-    wiiwareNote: 'Merged with Kain in WiiWare (no Ceodore Challenge Dungeon).',
+    wiiwareNote: 'Merged with Kain in WiiWare (no separate Ceodore bonus dungeon).',
   },
   {
     id: 'rydia',
@@ -110,7 +119,7 @@ export const TALE_META: {
     order: 10,
     label: '10. The Crystals',
     shortLabel: 'The Crystals',
-    lead: 'All 22 Heroes — Earth & True Moon',
+    lead: 'The party comes together',
     bestiary3dCount: 191,
     hasLustfulLaliHo: true,
   },
@@ -153,7 +162,7 @@ export const EDITION_META: Record<
     depthsFloors: '29 Floors (B20 Bahamut)',
     bestiaryTotal: 'No in-game Bestiary menu',
     superbossSummary: 'Retro FFI–VI Depths Bosses (Omega, Nova Dragon, Ultima Weapon)',
-    challengeDungeons: 'Merged Ceodore/Kain (no Ceodore CD); per-Tale level caps',
+    challengeDungeons: 'Merged Ceodore/Kain (no separate Ceodore dungeon); per-Tale level caps',
   },
 };
 
@@ -169,7 +178,7 @@ export const NAV_TABS: {
     id: 'hub',
     label: 'Lunar Hub',
     shortLabel: 'Hub',
-    description: '100% progress telemetry, Edition Lens & True Ending readiness',
+    description: '100% progress tracker, game version switcher & survival checklist',
   },
   {
     id: 'walkthrough',
@@ -181,7 +190,7 @@ export const NAV_TABS: {
     id: 'missables',
     label: 'Missables & Ending',
     shortLabel: 'Missables',
-    description: 'Permanent cutoffs, True Ending survival gates & non-lethal Eidolon rules',
+    description: 'Permanent cutoffs, True Ending survival rules & how to save every Eidolon',
   },
   {
     id: 'moon-tails',
@@ -197,7 +206,7 @@ export const NAV_TABS: {
   },
   {
     id: 'endgame',
-    label: 'True Moon & Depths',
+    label: 'Endgame',
     shortLabel: 'Endgame',
     description: '3D 13F Lunar Eidolons vs 2D 29F Retro Bosses, Lost Babil & Challenge Dungeons',
   },
@@ -205,7 +214,7 @@ export const NAV_TABS: {
     id: 'codex',
     label: 'Bestiary & Armory',
     shortLabel: 'Codex',
-    description: 'Searchable Bestiary, BiS Equipment, Adamantite & True Moon Shops',
+    description: 'Searchable Bestiary, best equipment, Adamantite & shops',
   },
   {
     id: 'achievements',
@@ -215,8 +224,8 @@ export const NAV_TABS: {
   },
   {
     id: 'notes',
-    label: 'Lunar Log & Backup',
-    shortLabel: 'Log',
-    description: 'Personal notes, JSON backup import/export & Firebase Cloud Sync',
+    label: 'Notes & Backup',
+    shortLabel: 'Notes',
+    description: 'Personal notes, backup file save/load & cloud account sync',
   },
 ];

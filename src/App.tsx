@@ -51,7 +51,7 @@ const TRUE_ENDING_GATES = [
   },
   {
     id: 'gate-earth-eidolons',
-    label: 'Ramuh, Titan & Shiva Recovered Non-Lethally',
+    label: 'Ramuh, Titan & Shiva Saved Without Killing Them',
     requiredIds: ['miss-08', 'miss-09'],
     alternateRequiredIds: ['eid-ramuh', 'eid-titan', 'eid-shiva'],
   },
@@ -265,7 +265,7 @@ export function App() {
                 onClick={() => setAuthOpen(true)}
                 className="btn-primary rounded-xl px-3 py-2 text-xs font-semibold"
               >
-                {guide.user ? 'Synced' : 'Sync'}
+                Account
               </button>
             </div>
           </div>
@@ -364,7 +364,7 @@ export function App() {
           <Suspense
             fallback={
               <div className="lunar-card rounded-2xl p-8 text-center font-mono text-xs text-[var(--ink-muted)]">
-                Loading True Moon reference module…
+                Loading reference section…
               </div>
             }
           >
@@ -441,7 +441,7 @@ export function App() {
             <div className="space-y-4 overflow-y-auto">
               <div className="flex items-center justify-between">
                 <span className="font-display text-base font-bold text-[var(--ink-primary)]">
-                  FFIV: TAY Menu
+                  Guide Menu
                 </span>
                 <button
                   ref={mobileCloseBtnRef}

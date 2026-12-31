@@ -20,7 +20,7 @@ export function TrueMoonDepthsSchematic({
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-lunar)]">
-            Verified True Moon Vertical Cutaway Schematic
+            True Moon Floor Map
           </p>
           <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
             {is3d
@@ -29,7 +29,7 @@ export function TrueMoonDepthsSchematic({
           </h3>
         </div>
         <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
-          Switch Edition Lens above to compare 3D vs 2D
+          Switch your game version in the Hub to compare 3D and 2D
         </span>
       </div>
 
@@ -57,7 +57,7 @@ export function TrueMoonDepthsSchematic({
           • Waning Moon: Gray Coeurl (Gray Tail) · 3D Float Crystal returns to Earth
         </text>
         <text x="36" y="99" fill="var(--accent-amber)" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-          • ???: Tail Collector (11) · Tradingway · LLH #8 (2F Bed)
+          • ???: Tail Collector (11) · Tradingway · Lali-Ho #8 (2F Bed)
         </text>
 
         {/* Subterrane B1-B7 */}
@@ -140,7 +140,7 @@ export function TrueMoonDepthsSchematic({
               B12 · Lunar Bahamut (500,000 HP, Lv 99) → Ultima Weapon
             </text>
             <text x="496" y="286" className="svg-sub" fontSize="10.5">
-              Unlocks &quot;This Is a Knife&quot; · Reflect Mega Flare + BDL Bands (Final Fantasy).
+              Unlocks &quot;This Is a Knife&quot; · Reflect Mega Flare + 9,999+ Bands (Final Fantasy).
             </text>
           </>
         ) : (

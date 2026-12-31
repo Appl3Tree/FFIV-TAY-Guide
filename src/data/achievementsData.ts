@@ -27,7 +27,7 @@ export const STEAM_ACHIEVEMENTS: AchievementEntry[] = [
     requirement: "Completed Rydia's Tale.",
     category: 'Story',
     missable: false,
-    tip: 'Recruit Sylph before leaving the Underworld and repair Calca & Brina in Agart Mine before turning in Agartite!',
+    tip: 'Explore Sylph Cave before leaving the Underworld. Get every part to repair Calca and Brina in Agart Mine before bringing Agartite back to the Falcon.',
   },
   {
     id: 'ach-04',
@@ -45,7 +45,7 @@ export const STEAM_ACHIEVEMENTS: AchievementEntry[] = [
     requirement: "Completed Palom's Tale.",
     category: 'Story',
     missable: false,
-    tip: 'DO NOT clear without farming Mindflayer summon on Lodestone B2 NE, choosing NO on Lustful Lali-Ho #3, and buying Queen’s Whip + VIP Black Tail!',
+    tip: 'Get the Mindflayer summon from the northeast room of Lodestone Cavern B2 before finishing the tale. Answer No when Leonora asks about Lustful Lali-Ho #3, buy Queen’s Whip and consider getting the Black Tail from the VIP chest.',
   },
   {
     id: 'ach-06',
@@ -119,7 +119,7 @@ export const STEAM_ACHIEVEMENTS: AchievementEntry[] = [
     requirement: 'Trade a green tail for a Rare Band.',
     category: 'Tails',
     missable: false,
-    tip: 'Best leftover 7 Small Tails pick! Stack 5 Rare Band V2s (Waning Moon Green Dragon in Lair of the Father B1) to farm every other tail faster.',
+    tip: 'Trade your spare 7 Small Tails for a Green Tail or fight Green Dragon in Lair of the Father B1 under Waning Moon. Equip Rare Band V2 and four regular Rare Bands across the party to help find other tails.',
   },
   {
     id: 'ach-14',
@@ -200,7 +200,7 @@ export const STEAM_ACHIEVEMENTS: AchievementEntry[] = [
     requirement: 'Trade a pink tail for Pink Armor.',
     category: 'Tails',
     missable: false,
-    tip: 'Cannot use Small Tails! Farm Full Moon Flan Princess in Subterrane B5 SE Room (3D) with 5 stacked Rare Band V2s.',
+    tip: 'Small Tails cannot buy a Pink Tail. Wear Rare Bands and fight Flan Princess during Full Moon in the southeast room of Subterrane B5 in 3D.',
   },
 
   // Gear (23-26)
@@ -250,7 +250,7 @@ export const STEAM_ACHIEVEMENTS: AchievementEntry[] = [
     category: 'Eidolons',
     missable: true,
     hidden: true,
-    tip: 'MISSABLE: Get Sylph before leaving Underworld, Mysidia Ramuh (stop attacking!) before Agart Titan, Lodestone Shiva (Fira + wait), and bring Rydia for Asura, Leviathan & Bahamut!',
+    tip: 'Wake Yang and Ursula in Kaipo to regain Sylph. Visit Mysidia for Ramuh before fighting Titan at Agart. Stop attacking Ramuh when Rydia calls out. For Shiva, use Fira after Blizzaga and then wait for her to recognize Rydia. Bring Rydia to the Asura, Leviathan and Bahamut fights.',
   },
   {
     id: 'ach-28',
@@ -260,7 +260,7 @@ export const STEAM_ACHIEVEMENTS: AchievementEntry[] = [
     category: 'Eidolons',
     missable: true,
     hidden: true,
-    tip: 'PERMANENT MISSABLE: All 10 non-hidden Eidolons PLUS Chocobo (W. Damcyan Forest), Goblin (Sylph Cave B2), Cockatrice (Izayoi Tower of Trials), Bomb (Subterrane B5 SE), and MINDFLAYER (Palom’s Tale Lodestone B2 NE ONLY!).',
+    tip: 'Along with the 10 non-hidden Eidolons, get Chocobo (island forest west of Damcyan), Goblin (Sylph Cave B2), Cockatrice (Izayoi’s Tower of Trials) and Bomb (southeast room of Subterrane B5). Mindflayer only drops in the northeast room of Lodestone Cavern B2 during Palom’s Tale.',
   },
 
   // Ability (29)
@@ -291,7 +291,7 @@ export const STEAM_ACHIEVEMENTS: AchievementEntry[] = [
     requirement: 'Learn all band abilities.',
     category: 'Bands',
     missable: true,
-    tip: 'MISSABLE: Requires all 22 heroes alive (Calca & Brina + [[SPOILER:Man in Black|Golbez]]), Queen’s Whip for Leonora, Harps/Whips/Axes equipped where required, and resting at EVERY True Moon save point!',
+    tip: 'Keep all 22 heroes, including Calca, Brina and [[SPOILER:Man in Black|Golbez]]. Buy Leonora’s Queen’s Whip and equip the right harp, whip or axe for Bands that require them. Rest at every True Moon save point to learn Bands from the camp scenes.',
   },
   {
     id: 'ach-32',
@@ -452,7 +452,7 @@ export const STEAM_ACHIEVEMENTS: AchievementEntry[] = [
     requirement: 'Complete 100% of the Bestiary.',
     category: 'Bestiary',
     missable: true,
-    tip: 'MISSABLE (621 entries across 10 Tales): Watch Trap Door summons (Rydia), Captain before Marines (Yang), Mysidia siege streets (Porom), Kaipo Sylphs reload, and save/reload before mutually exclusive Rubicante (#185/#186) & Dark Knight (#150/#151)!',
+    tip: 'There are 621 entries across the ten tales. Do not miss the monsters summoned by Trap Doors in Rydia’s Tale, the Captain in Yang’s Tale or the street fights in Porom’s Tale. Keep a save for Kaipo’s Sylphs. For both Rubicante entries (#185 and #186) and both Dark Knight entries (#150 and #151), save before each fight and reload to see the other outcome.',
   },
 
   // Collectibles (49)
@@ -475,9 +475,9 @@ export const STEAM_ACHIEVEMENTS: AchievementEntry[] = [
     requirement: 'Complete every achievement.',
     category: 'Meta',
     missable: true,
-    tip: 'Unlocks upon earning all other 49 Steam / iOS / Android achievements (~100–155 hrs).',
+    tip: 'Earn the other 49 achievements on Steam, iOS or Android first. Plan on roughly 100–155 hours for the full set.',
   },
 ];
 
 export const PSP_RETROACHIEVEMENTS_NOTE =
-  'The 2D PSP Complete Collection has no native Sony trophies, but features a verified 306-achievement (2,081 pt) RetroAchievements community set (~70% dedicated to The After Years, ~26% FFIV, ~4% Interlude) covering all 10 Tales, Challenge Dungeons, the 363-entry Bestiary, retro Depths superbosses (Omega, Nova Dragon, Deathgaze, Ultima Weapon), and PSP-exclusive Lost Babil. Keep safety saves in 2D for Eblan Four permadeath, Waxing Moon Calca & Brina parts, and non-lethal Eidolons!';
+  'The PSP Complete Collection has no built-in trophies. RetroAchievements offers 306 achievements worth 2,081 points across the collection: about 70% are for The After Years, 26% for Final Fantasy IV and 4% for Interlude. The After Years achievements cover all ten tales, Challenge Dungeons, the 363-entry Bestiary, bosses like Omega and Deathgaze, and Lost Babil. Save before the Eblan Four’s solo missions, before returning Agartite, and before each Eidolon rescue.';

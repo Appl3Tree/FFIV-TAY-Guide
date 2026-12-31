@@ -49,10 +49,10 @@ export function BandsView({ editionMode, spoilerSafe, focusedId }: BandsViewProp
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-lunar)]">
-              22 Permanent Playables &amp; Synergy Combos
+              All 22 Playable Characters &amp; Team Attacks
             </p>
             <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-              Roster &amp; Boss-Melting Band Abilities
+              Playable Characters &amp; Top Band Abilities
             </h1>
             <p className="mt-1 text-xs text-[var(--ink-secondary)]">
               {is3d
@@ -122,7 +122,7 @@ export function BandsView({ editionMode, spoilerSafe, focusedId }: BandsViewProp
                 <div className="flex items-center gap-1.5">
                   {band.breaksDamageLimit && (
                     <span className="lunar-badge-amber rounded px-2 py-0.5 font-mono text-[10px] font-bold">
-                      BDL 9,999+
+                      Breaks 9,999 Cap
                     </span>
                   )}
                   <span className="lunar-badge-baron rounded px-2 py-0.5 font-mono text-[10px] font-bold">

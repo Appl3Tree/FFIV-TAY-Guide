@@ -50,13 +50,13 @@ export function MissablesView({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-danger)]">
-              Zero-Missable &amp; True Ending Ledger
+              Missables &amp; True Ending Checklist
             </p>
             <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-              Permanent Cutoffs, Eidolon Recovery &amp; Survival Gates
+              Permanent Cutoffs, Eidolon Rescues &amp; Survival Rules
             </h1>
             <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-              Filtered for your active Edition Lens ({EDITION_META[editionMode].shortLabel}).{' '}
+              Filtered for your game version ({EDITION_META[editionMode].shortLabel}).{' '}
               <strong>{securedCount}</strong> / <strong>{items.length}</strong> secured.
             </p>
           </div>

@@ -3,35 +3,35 @@ import type { MissableCutoff } from '../types/guide';
 export const MISSABLE_CUTOFFS: MissableCutoff[] = [
   {
     id: 'miss-01',
-    title: 'Mindflayer Summon Drop (ONLY Spot in Entire Game!)',
+    title: 'Mindflayer Summon in Palom’s Tale',
     taleId: 'palom',
     taleLabel: "4. Palom's Tale",
     severity: 'critical',
     appliesTo: 'both',
-    cutoffPoint: 'Clearing Palom’s Tale / leaving Lodestone Cavern B2 without the Mindflayer summon item.',
+    cutoffPoint: 'Finishing Palom’s Tale without the Mindflayer summon.',
     consequence:
-      'Permanently locks out the Mindflayer Eidolon — it CANNOT drop in The Crystals! Blocks the "Say Hello to My Little Friends" achievement in 3D.',
+      'You cannot get the summon in The Crystals, so you lose your chance at “Say Hello to My Little Friends” in 3D.',
     howToSecure: [
-      'Reach Lv 30+ with Palom & Leonora in Palom’s Tale and enter Lodestone Cavern B2 — Northeast Room.',
-      'Farm Mindflayer packs (frequent 2x Mindflayer / Will Priest spawns) using Fira until the Mindflayer summon item drops.',
-      'Verify the item is in your inventory and save before fighting Dark Elf / completing Palom’s Tale.',
+      'At about Lv. 30, take Palom and Leonora to the northeast room of Lodestone Cavern B2.',
+      'Use Fira against groups with Mindflayers. Pairs of Mindflayers and fights with a Will Priest are common in this room.',
+      'Check that you have the summon item and save before fighting Dark Elf.',
     ],
     tags: ['Permanent Missable'],
   },
   {
     id: 'miss-02',
-    title: 'Underworld Cutoff (Sylph Cave Loot) & Sylph Eidolon Recovery (Kaipo)',
+    title: 'Sylph Cave Treasure & the Sylph Summon in Kaipo',
     taleId: 'rydia',
     taleLabel: "2. Rydia's Tale",
     severity: 'critical',
     appliesTo: 'both',
     cutoffPoint: 'Departing the Underworld after Sealed Cave (loot cutoff) / Killing all 3 Sylphs in Kaipo during The Crystals (Eidolon cutoff).',
     consequence:
-      'Leaving the Underworld locks out Sylph Cave chests (Horned Helmet, Mage’s Robe, Healing Rod, Kokkol Ore ×2) and Kokkol’s Forge. In The Crystals (Stop 19), killing all 3 Sylphs in Kaipo permanently loses the Sylph Eidolon and blocks both Eidolon achievements!',
+      'Leaving the Underworld closes off Sylph Cave treasure (Horned Helmet, Mage’s Robe, Healing Rod and two pieces of Kokkol Ore) and Kokkol’s Forge. In 2D, defeating all three Sylphs in Kaipo also costs you the summon. In 3D, you need Sylph for both summon achievements, so keep a save before attempting the Sylph fights for the Bestiary.',
     howToSecure: [
       'In Rydia’s Tale BEFORE exiting Sealed Cave: loot Sylph Cave (both north & south loops) and finish Kokkol’s Forge upgrades (Dancing Dagger / Tomahawk). Note: Sylphs are petrified here — you do not gain the summon yet.',
       'Bonus in Rydia’s Tale: farm the Goblin hidden summon drop on Sylph Cave B2 (3-Goblin battle) or Passage of the Eidolons B1 (4-Goblin battle).',
-      'In The Crystals (Stop 19): DO NOT kill the Sylphs! Get Frying Pan & Ladle from Sheila in Fabul Throne Room and use them on Yang & Ursula in Kaipo’s NE house to recover Sylph.',
+      'In The Crystals, get the Frying Pan and Ladle from Sheila in Fabul’s throne room. Leave the Sylphs alive and use the items on Yang and Ursula in Kaipo’s northeast house. In 3D, save before fighting the Sylphs for the Bestiary and reload if you do not get the summon back.',
     ],
     tags: ['Permanent Missable'],
   },
@@ -54,7 +54,7 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
   },
   {
     id: 'miss-04',
-    title: 'Eblan Four Permanent Survival & Gekkou Meteor Trap',
+    title: 'Keep the Eblan Four Alive',
     taleId: 'edge',
     taleLabel: "5. Edge's Tale",
     severity: 'critical',
@@ -63,9 +63,9 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
     consequence:
       'In 2D (PSP / WiiWare), any fallen ninja dies permanently and cannot rejoin Edge in Tower of Babil or import into The Crystals (locking Wheel of Elements & Ultimate Art: Advent of Phoenix).',
     howToSecure: [
-      'Save before every solo ninja mission; if ANY ninja dies in 2D, immediately soft-reset and reload.',
-      'Save Gekkou for LAST (he has no town shop) and stock healing items carefully.',
-      'When Gekkou witnesses [[SPOILER:Mysterious Girl|Maenad]] attacking Fabul’s monks, CHOOSE TO HANG BACK — intervening triggers an unavoidable instant-kill Meteor!',
+      'Save before each solo mission. If a ninja dies in 2D, reload your save right away.',
+      'Play Gekkou’s mission last and bring plenty of healing items, since his route has no shop.',
+      'When Gekkou sees [[SPOILER:Mysterious Girl|Maenad]] attacking Fabul’s monks, choose to hang back. Getting involved makes her cast Meteor, which kills him instantly.',
       '3D Remake Note: The 3D version removed Gekkou’s fatal choice and added title-screen Continue before lost battles, so the Eblan Four cannot permanently die in 3D.',
     ],
     tags: ['Permanent Missable', '2D PSP / WiiWare'],
@@ -123,7 +123,7 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
   },
   {
     id: 'miss-08',
-    title: 'Non-Lethal Ramuh & Mysidia-Before-Agart Titan Order',
+    title: 'Save Ramuh in Mysidia Before Fighting Titan in Agart',
     taleId: 'crystals',
     taleLabel: '10. The Crystals',
     severity: 'critical',
@@ -132,16 +132,16 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
     consequence:
       'Killing Ramuh permanently loses him as an Eidolon (blocking both Eidolon achievements). Visiting Agart before Mysidia lets Titan knock your party into Agart Subterrane before recruiting Porom.',
     howToSecure: [
-      'Visit MYSIDIA FIRST during the Earth Gathering segment before flying to Agart.',
-      'Equip Diamond gear for lightning resistance and use Taunt on [[SPOILER:Man in Black|Golbez]].',
-      'Chip Ramuh’s HP slowly (e.g., Sylph + Hermes Sandals); IMMEDIATELY CEASE ALL ATTACKS the moment Rydia calls out to him.',
-      'Once Ramuh & Porom join, fly to Agart to recover Titan cleanly.',
+      'In The Crystals, fly to Mysidia before Agart.',
+      'Wear Diamond gear for Lightning resistance and have [[SPOILER:Man in Black|Golbez]] use Taunt.',
+      'Deal damage to Ramuh a little at a time. Sylph and Hermes Sandals can help. Stop all attacks as soon as Rydia calls out.',
+      'Once Ramuh and Porom join, fly to Agart to recover Titan.',
     ],
     tags: ['Permanent Missable'],
   },
   {
     id: 'miss-09',
-    title: 'Non-Lethal Shiva Recovery (Lodestone Cavern)',
+    title: 'Save Shiva in Lodestone Cavern',
     taleId: 'crystals',
     taleLabel: '10. The Crystals',
     severity: 'critical',
@@ -150,9 +150,9 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
     consequence:
       'Killing Shiva permanently destroys her as a summon and locks out "I Choose You!" and "Say Hello to My Little Friends".',
     howToSecure: [
-      'Chip Shiva carefully until she casts Blizzaga.',
-      'STOP all physical attacks immediately; have Rydia or [[SPOILER:Man in Black|Golbez]] cast Fira (NOT Firaga) until Rydia says Shiva has stopped.',
-      'Take NO ACTION (Defend/skip turns) until Shiva recognizes Rydia. If someone accidentally hits her while stopped, she counters with Diamond Dust — simply cast Fira again and wait.',
+      'Deal a little damage at a time until Shiva casts Blizzaga.',
+      'Stop using physical attacks. Have Rydia or [[SPOILER:Man in Black|Golbez]] cast Fira, not Firaga, until Rydia says Shiva has stopped.',
+      'Defend or skip turns until Shiva recognizes Rydia. If you accidentally hit her while she is stopped, she counters with Diamond Dust. Cast Fira again and wait.',
     ],
     tags: ['Permanent Missable'],
   },
@@ -169,7 +169,7 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
     howToSecure: [
       'Collect all 21 fixed Small Tails across Earth during the Gathering segment (Small Tail #16 unlocks after Titan; #20 after Shiva).',
       'Bring them to the Tail Collector’s apprentice in Cave of Eblan (Path to Tower of Babil 1).',
-      'ALWAYS trade 14 Small Tails for the Rainbow Tail FIRST! Spend the leftover 7 Small Tails on 1 colored tail (Green Tail → Rare Band V2 is strongly recommended).',
+      'Trade 14 Small Tails for the Rainbow Tail first. You can spend the other seven on a colored tail. Green Tail gets you Rare Band V2 to help find other rare drops.',
     ],
     tags: ['Permanent Missable'],
   },
@@ -209,7 +209,7 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
   },
   {
     id: 'miss-13',
-    title: 'True Ending Survival Gate — Dark Knight Battle (Subterrane B13 2D / B12 3D)',
+    title: 'True Ending: Who to Bring to the Dark Knight Fight',
     spoilerAlias: 'Dark Knight Battle',
     taleId: 'crystals',
     taleLabel: '10. The Crystals',
@@ -219,10 +219,10 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
     consequence:
       'Without [[SPOILER:Man in Black|Golbez]] + Cecil + Rosa + Ceodore ALL in the active party, [[SPOILER:Man in Black|Golbez]] PERMANENTLY DIES (triggering the alternate Profound Darkness scene) and permanently locks out his Bands, all level-cap achievements (All Grown Up / Mid-Life Crisis / Over the Hill), and 100% completion!',
     howToSecure: [
-      'Save at the Subterrane save point immediately before B12.',
-      'Form an active party containing ALL FOUR mandatory heroes: [[SPOILER:Man in Black|Golbez]], Cecil, Rosa, and Ceodore (the 5th slot is flexible — Kain or Rydia works great).',
-      'Win the battle with everyone surviving to restore Cecil and preserve [[SPOILER:Man in Black|Golbez]] for the True Ending.',
-      '3D 100% Bestiary tip: Dark Knight #150 ([[SPOILER:Man in Black|Golbez]] dies) and #151 (everyone lives) are mutually exclusive — log #150 on a throwaway reload if desired, then reload and KEEP the 4-hero True Ending save!',
+      'Save before Dark Knight on Subterrane B12 in 3D or B13 in 2D.',
+      'Put [[SPOILER:Man in Black|Golbez]], Cecil, Rosa and Ceodore in the party. Choose anyone for your fifth slot; Kain or Rydia works well.',
+      'Win with all four alive to restore Cecil and keep [[SPOILER:Man in Black|Golbez]] for the True Ending.',
+      'In 3D, record Bestiary #150 ([[SPOILER:Man in Black|Golbez]] dies) on a separate attempt from #151 (everyone lives). Reload and keep the save with all four alive.',
     ],
     tags: ['Permanent Missable'],
   },
@@ -239,7 +239,7 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
     howToSecure: [
       'Keep Rydia in your active party when stepping into Depths B4 (3D) / Depths B20 (2D) to confront [[SPOILER:Mysterious Girl|Maenad]] and Bahamut.',
       'If Rydia already recovered Asura & Leviathan, Bahamut destroys [[SPOILER:Mysterious Girl|Maenad]] before returning to Rydia.',
-      'Rest with a Tent or Cottage at EVERY SINGLE save point across the True Moon Subterrane and Depths (with imported cast unlocked) so every camp-scene Band triggers.',
+      'Rest with a Tent or Cottage at every save point in the Subterrane and Depths with your earlier party members recruited, so you see each scene that teaches a Band.'
     ],
     tags: ['Permanent Missable'],
   },

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { SYNC_STATUS_LABELS } from '../../data/guideMeta';
 import {
   MAX_IMPORT_BYTES,
   MAX_NOTES_LENGTH,
@@ -6,6 +7,27 @@ import {
   serializeBackupJson,
 } from '../../lib/storage';
 import type { GuideStateV2, SyncStatus } from '../../types/guide';
+
+const BACKUP_TOO_LARGE = 'This backup file is too large. Choose one no larger than 512 KB.';
+
+function backupErrorMessage(reason: string): string {
+  // Only show our own messages. The reader's error can include details from the selected file.
+  if (reason.startsWith('This backup belongs to guide ')) {
+    return 'This backup is for a different guide. Choose one saved by this guide.';
+  }
+  switch (reason) {
+    case 'Backup file is empty.':
+      return 'This backup file is empty.';
+    case 'Backup file exceeds the 512 KiB safety limit.':
+      return BACKUP_TOO_LARGE;
+    case 'Backup JSON is missing guide progress fields.':
+      return 'This file does not contain guide progress. Choose a backup saved by this guide.';
+    case 'Backup data did not pass schema validation.':
+      return 'This backup could not be opened. Try another backup from this guide.';
+    default:
+      return 'This is not a valid backup file. Choose one saved by this guide.';
+  }
+}
 
 interface NotesViewProps {
   state: GuideStateV2;
@@ -83,7 +105,7 @@ export function NotesView({
     a.download = `ff4-tay-guide-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setStatusMsg({ kind: 'ok', text: 'Exported JSON backup cleanly.' });
+    setStatusMsg({ kind: 'ok', text: 'Backup file downloaded.' });
   };
 
   const handleImportFile = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -91,20 +113,20 @@ export function NotesView({
     e.target.value = '';
     if (!file) return;
     if (file.size > MAX_IMPORT_BYTES) {
-      setStatusMsg({ kind: 'err', text: 'Backup file exceeds the 512 KiB safety limit.' });
+      setStatusMsg({ kind: 'err', text: BACKUP_TOO_LARGE });
       return;
     }
     try {
       const text = await file.text();
       const result = parseBackupJson(text, allowedIds);
       if (!result.ok) {
-        setStatusMsg({ kind: 'err', text: result.error });
+        setStatusMsg({ kind: 'err', text: backupErrorMessage(result.error) });
         return;
       }
       onImportState(result.state);
       setStatusMsg({
         kind: 'ok',
-        text: `Imported ${Object.keys(result.state.checked).length} checked items and notes safely.`,
+        text: 'Progress, settings, and notes loaded from your backup.',
       });
     } catch {
       setStatusMsg({ kind: 'err', text: 'Could not read the selected file.' });
@@ -117,10 +139,10 @@ export function NotesView({
         <div className="flex items-center justify-between gap-2">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-lunar)]">
-              Personal Companion Scratchpad
+              Saved on This Device
             </p>
             <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-              Lunar Log &amp; Party Notes
+              Your Notes
             </h1>
           </div>
           <span className="font-mono text-xs text-[var(--ink-muted)]">
@@ -128,9 +150,8 @@ export function NotesView({
           </span>
         </div>
         <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-          Track current Moon Phase, which Tail drops you still need, your endgame party split, or
-          which save-point Band scenes you rested at. Saved automatically to local storage &amp;
-          cloud sync.
+          Write down where you left off, what you still need to pick up, or which party you want
+          to try next. Notes save automatically on this device and sync when you sign in.
         </p>
         <textarea
           value={draftNotes}
@@ -138,8 +159,8 @@ export function NotesView({
           onBlur={handleNotesBlur}
           rows={14}
           maxLength={MAX_NOTES_LENGTH}
-          placeholder="Example:&#10;- Palom's Tale: Mindflayer dropped on B2 NE!&#10;- Tale 8: Grabbed Kaipo LLH #6 + extra Adamantite in Devil's Road NE&#10;- The Crystals: Remember the 4-hero party before the Subterrane Dark Knight!"
-          aria-label="Personal Lunar Log notes"
+          placeholder="Example: I saved at the inn. Buy a few Potions before going back into the cave."
+          aria-label="Your notes"
           className="lunar-input mt-3 w-full rounded-xl p-3.5 font-mono text-xs leading-relaxed"
         />
       </section>
@@ -147,10 +168,10 @@ export function NotesView({
       <section className="space-y-4">
         <div className="lunar-card rounded-2xl p-5">
           <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-            Cloud Sync &amp; JSON Backup
+            Cloud Account &amp; Backup
           </h2>
           <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-            Sync status: <strong className="font-mono uppercase">{syncStatus}</strong>
+            <strong>{SYNC_STATUS_LABELS[syncStatus]}</strong>
           </p>
           <div className="mt-4 space-y-2.5">
             <button
@@ -158,14 +179,14 @@ export function NotesView({
               onClick={onOpenAuth}
               className="btn-primary w-full rounded-xl px-4 py-2.5 text-xs font-semibold"
             >
-              Manage Cloud Sync Account
+              Manage Cloud Account
             </button>
             <button
               type="button"
               onClick={handleExport}
               className="btn-secondary w-full rounded-xl px-4 py-2.5 text-xs font-semibold"
             >
-              Export JSON Backup
+              Save Backup File
             </button>
             <input
               ref={fileInputRef}
@@ -179,7 +200,7 @@ export function NotesView({
               onClick={() => fileInputRef.current?.click()}
               className="btn-secondary w-full rounded-xl px-4 py-2.5 text-xs font-semibold"
             >
-              Import JSON Backup
+              Load Backup File
             </button>
           </div>
           {statusMsg && (
@@ -198,10 +219,10 @@ export function NotesView({
 
         <div className="lunar-card rounded-2xl p-5">
           <h2 className="font-display text-base font-bold text-[var(--accent-danger)]">
-            Reset Local Progress
+            Reset Guide Progress
           </h2>
           <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-            Clears all checked milestones and notes while keeping your theme and edition settings.
+            Clears your checklist and notes but keeps your theme and game version settings.
           </p>
           {!confirmReset ? (
             <button
@@ -218,7 +239,7 @@ export function NotesView({
                 onClick={() => {
                   onResetProgress();
                   setConfirmReset(false);
-                  setStatusMsg({ kind: 'ok', text: 'Checklist progress cleared.' });
+                  setStatusMsg({ kind: 'ok', text: 'Checklist and notes cleared.' });
                 }}
                 className="lunar-btn-danger-solid flex-1 rounded-xl px-3 py-2 text-xs font-bold"
               >

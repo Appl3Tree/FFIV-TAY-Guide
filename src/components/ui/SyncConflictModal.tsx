@@ -36,7 +36,7 @@ export function SyncConflictModal({
   const notesDiffer = conflict.localState.notes.trim() !== conflict.cloudState.notes.trim();
   const editionDiffers =
     conflict.localState.preferences.editionMode !== conflict.cloudState.preferences.editionMode;
-  const formatTime = (ts: number) => (ts > 0 ? new Date(ts).toLocaleString() : 'Not yet timestamped');
+  const formatTime = (ts: number) => (ts > 0 ? new Date(ts).toLocaleString() : 'No save date');
 
   return (
     <div
@@ -50,11 +50,11 @@ export function SyncConflictModal({
           Sync Conflict Detected
         </p>
         <h2 id="conflict-modal-title" className="font-display text-xl font-bold text-[var(--ink-primary)]">
-          Choose How to Reconcile Your FFIV: TAY Progress
+          Choose Which Progress to Keep
         </h2>
         <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-          This device and your cloud save differ in checked items, notes, or settings. Pick a safe
-          resolution:
+          This device and your cloud account have different checked items, notes, or settings. Pick
+          how you want to keep your progress:
         </p>
 
         <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -72,7 +72,7 @@ export function SyncConflictModal({
             )}
             {notesDiffer && (
               <p className="mt-1 text-[11px] text-[var(--ink-secondary)]">
-                Notes: {conflict.localState.notes.trim().length} chars
+                Notes: {conflict.localState.notes.trim().length} characters
               </p>
             )}
             <p className="mt-2 text-xs text-[var(--ink-muted)]">
@@ -84,7 +84,7 @@ export function SyncConflictModal({
               ) : (
                 conflict.onlyLocalIds.slice(0, 12).map((id) => (
                   <li key={id} className="truncate">
-                    • {resolveSpoilerString(TRACKABLE_MAP[id]?.label ?? id, spoilerSafe)}
+                    • {resolveSpoilerString(TRACKABLE_MAP[id]?.label ?? 'Checklist item', spoilerSafe)}
                   </li>
                 ))
               )}
@@ -110,7 +110,7 @@ export function SyncConflictModal({
             )}
             {notesDiffer && (
               <p className="mt-1 text-[11px] text-[var(--ink-secondary)]">
-                Notes: {conflict.cloudState.notes.trim().length} chars
+                Notes: {conflict.cloudState.notes.trim().length} characters
               </p>
             )}
             <p className="mt-2 text-xs text-[var(--ink-muted)]">
@@ -122,7 +122,7 @@ export function SyncConflictModal({
               ) : (
                 conflict.onlyCloudIds.slice(0, 12).map((id) => (
                   <li key={id} className="truncate">
-                    • {resolveSpoilerString(TRACKABLE_MAP[id]?.label ?? id, spoilerSafe)}
+                    • {resolveSpoilerString(TRACKABLE_MAP[id]?.label ?? 'Checklist item', spoilerSafe)}
                   </li>
                 ))
               )}
@@ -141,14 +141,14 @@ export function SyncConflictModal({
             onClick={() => onResolve('local')}
             className="btn-secondary rounded-xl px-4 py-2 text-sm font-semibold"
           >
-            Keep Local
+            Keep This Device
           </button>
           <button
             type="button"
             onClick={() => onResolve('cloud')}
             className="btn-secondary rounded-xl px-4 py-2 text-sm font-semibold"
           >
-            Keep Cloud
+            Keep Cloud Account
           </button>
           <button
             ref={mergeBtnRef}

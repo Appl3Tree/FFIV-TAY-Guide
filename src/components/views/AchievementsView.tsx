@@ -103,7 +103,7 @@ export function AchievementsView({
                   : 'border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--ink-secondary)]'
               }`}
             >
-              {c}
+              {c === 'Meta' ? 'Overall' : c}
             </button>
           ))}
         </div>
@@ -134,7 +134,7 @@ export function AchievementsView({
                     </span>
                   )}
                   <span className="lunar-badge-baron rounded px-2 py-0.5 font-mono text-[10px]">
-                    {ach.category}
+                    {ach.category === 'Meta' ? 'Overall' : ach.category}
                   </span>
                 </div>
               </div>

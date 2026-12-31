@@ -71,7 +71,7 @@ export function MoonPhaseCycleSchematic({
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-lunar)]">
-            Interactive Verified Age of the Moon Dial
+            Interactive Moon Phase Wheel
           </p>
           <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
             Click Any Moon Phase to Filter Rare Spawns &amp; Modifiers

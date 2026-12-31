@@ -55,11 +55,11 @@ export function HubView({
               Final Fantasy IV: The After Years
             </h1>
             <p className="text-sm leading-relaxed text-[var(--ink-secondary)] md:text-base">
-              Walk through all <strong>10 Tales</strong> side by side with inline enemy tactics,
-              Moon Phase rare spawns, non-lethal Eidolon recovery rules, all{' '}
-              <strong>11 Tail Collector trades</strong>, <strong>21 Small Tails</strong>,{' '}
-              <strong>8 Lustful Lali-Ho magazines</strong>, and every{' '}
-              <strong>3D Lunar Eidolon</strong> &amp; <strong>2D Depths superboss</strong>.
+              Follow all <strong>10 Tales</strong> step by step with enemy tips, Moon Phase rare
+              encounters, how to rescue every Eidolon without killing it, all{' '}
+              <strong>11 Tail trades</strong>, <strong>21 Small Tails</strong>,{' '}
+              <strong>8 Lustful Lali-Ho magazines</strong>, and every optional boss for your
+              version.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <button
@@ -86,7 +86,7 @@ export function HubView({
             </div>
           </div>
 
-          {/* Live Completion Telemetry Ring / Card */}
+          {/* Overall Completion Card */}
           <div className="lunar-card w-full shrink-0 rounded-2xl p-5 lg:w-72">
             <div className="flex items-baseline justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
@@ -113,7 +113,7 @@ export function HubView({
                 </p>
               </div>
               <div>
-                <p className="text-[var(--ink-muted)]">Ending Gates</p>
+                <p className="text-[var(--ink-muted)]">Key Checks</p>
                 <p className="font-mono font-bold text-[var(--accent-success)]">
                   {satisfiedGates}/{gates.length}
                 </p>
@@ -123,16 +123,16 @@ export function HubView({
         </div>
       </section>
 
-      {/* Live Edition Lens & Playstyle Selector */}
+      {/* Game Version & Playstyle Selector */}
       <section className="grid gap-4 lg:grid-cols-3">
         <div className="lunar-card rounded-2xl p-5 lg:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-baron)]">
-                Active Edition Lens
+                Your Game Version
               </p>
               <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-                Tailor Mechanics, Floors &amp; Missables to Your Version
+                Match Steps, Dungeons &amp; Missables to Your Version
               </h2>
             </div>
           </div>
@@ -178,11 +178,10 @@ export function HubView({
             Guide Focus
           </p>
           <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-            Playstyle Mode
+            Choose What to Follow
           </h2>
           <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-            Story Mode streamlines side farming while <strong>never hiding</strong> permanent
-            missables or True Ending survival checks.
+            Story Mode keeps important warnings and cuts down on optional routes.
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2">
             {(['completionist', 'story'] as GuideMode[]).map((gm) => (
@@ -204,7 +203,7 @@ export function HubView({
 
           <div className="mt-4 space-y-1.5 border-t border-[var(--border-subtle)] pt-3">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-              True Ending Survival Readiness
+              Key Survival &amp; Missable Checklist
             </p>
             {gates.map((gate) => (
               <div key={gate.id} className="flex items-center justify-between gap-2 text-xs">

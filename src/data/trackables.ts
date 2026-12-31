@@ -90,9 +90,9 @@ const ADAMANTITE_TRACKABLES: TrackableItem[] = [
 ];
 
 const EIDOLON_TRACKABLES: TrackableItem[] = [
-  { id: 'eid-dragon', label: 'Eidolon: Dragon (Story)', category: 'eidolon', taleId: 'rydia', edition: 'both' },
-  { id: 'eid-sylph', label: 'Eidolon: Sylph (Fabul Pan/Ladle → Kaipo; Do Not Kill Sylphs)', category: 'eidolon', taleId: 'crystals', missable: true, edition: 'both' },
-  { id: 'eid-ramuh', label: 'Eidolon: Ramuh (Mysidia FIRST — Non-Lethal)', category: 'eidolon', taleId: 'crystals', missable: true, edition: 'both' },
+  { id: 'eid-dragon', label: 'Dragon Summon (Mist Village)', category: 'eidolon', taleId: 'crystals', edition: 'both' },
+  { id: 'eid-sylph', label: 'Sylph Summon (Wake Yang and Ursula in Kaipo)', category: 'eidolon', taleId: 'crystals', missable: true, edition: 'both' },
+  { id: 'eid-ramuh', label: 'Ramuh Summon (Visit Mysidia Before Agart)', category: 'eidolon', taleId: 'crystals', missable: true, edition: 'both' },
   { id: 'eid-titan', label: 'Eidolon: Titan (Agart — After Mysidia)', category: 'eidolon', taleId: 'crystals', missable: true, edition: 'both' },
   { id: 'eid-ifrit', label: 'Eidolon: Ifrit (Eblan — Story)', category: 'eidolon', taleId: 'crystals', edition: 'both' },
   { id: 'eid-shiva', label: 'Eidolon: Shiva (Lodestone — Fira + Wait)', category: 'eidolon', taleId: 'crystals', missable: true, edition: 'both' },

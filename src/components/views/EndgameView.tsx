@@ -50,14 +50,14 @@ export function EndgameView({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-lunar)]">
-              Subterrane, Depths &amp; Postgame Gauntlet
+              Subterrane, Depths &amp; Postgame
             </p>
             <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
               True Moon Superbosses, Lunar Eidolons &amp; Challenge Dungeons
             </h1>
             <p className="mt-1 text-xs text-[var(--ink-secondary)]">
               {is3d
-                ? '3D Remake (13F Depths): Retro Depths bosses & Lost Babil were replaced by 4 Lunar Eidolons (Dualcast, Ragnarok, Hero’s Shield, Ultima Weapon). Clearing unlocks NG+ carrying Levels, HP, MP & Dualcast!'
+                ? '3D Remake (13-floor Depths): Face 4 optional Lunar Eidolons for Dualcast, Ragnarok, Hero’s Shield and Ultima Weapon. Clearing the game unlocks New Game+ carrying over Levels, HP, MP and Dualcast.'
                 : isPsp
                   ? '2D PSP Complete Collection (29F Depths): Battle retro FFI–VI bosses (Omega, Nova Dragon, Deathgaze, Ultima Weapon, Gilgamesh) plus PSP-exclusive 3-party Lost Babil (500,000 gil via Challengingway in ???).'
                   : '2D WiiWare (29F Depths): Battle retro FFI–VI bosses (Omega, Nova Dragon, Deathgaze, Ultima Weapon, Gilgamesh). Lost Babil is PSP-exclusive and absent on WiiWare.'}
@@ -81,7 +81,7 @@ export function EndgameView({
       {/* Superboss Cards */}
       <section className="space-y-3">
         <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-          Verified Superbosses &amp; Endgame Targets ({bosses.length})
+          Superbosses &amp; Endgame Fights ({bosses.length})
         </h2>
         <div className="grid gap-4 md:grid-cols-2">
           {bosses.map((boss) => {
@@ -105,9 +105,11 @@ export function EndgameView({
                       <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
                         <SpoilerText text={titleText} spoilerSafe={spoilerSafe} />
                       </h3>
-                      <span className="lunar-badge-purple rounded px-2 py-0.5 font-mono text-[10px] font-bold">
-                        {boss.hpVerified}
-                      </span>
+                      {boss.hpVerified && (
+                        <span className="lunar-badge-purple rounded px-2 py-0.5 font-mono text-[10px] font-bold">
+                          {boss.hpVerified}
+                        </span>
+                      )}
                     </div>
                     <p className="font-mono text-[11px] text-[var(--accent-baron)]">
                       {boss.location} ·{' '}
@@ -120,7 +122,7 @@ export function EndgameView({
                             : 'All Versions'}
                     </p>
                     <p className="text-[var(--ink-secondary)]">
-                      <strong className="text-[var(--ink-primary)]">Unlock / Access:</strong>{' '}
+                      <strong className="text-[var(--ink-primary)]">How to Start:</strong>{' '}
                       <SpoilerText text={boss.unlockOrRequirement} spoilerSafe={spoilerSafe} />
                     </p>
                     <p className="text-[var(--ink-secondary)]">
@@ -152,14 +154,14 @@ export function EndgameView({
       {/* 2D Challenge Dungeons & 3D Replacements */}
       <section className="lunar-card rounded-2xl p-5">
         <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-          2D Challenge Dungeons vs. 3D Remake Item Relocation
+          2D Challenge Dungeons &amp; Where Their Items Went in 3D
         </h2>
         <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-          In <strong>2D PSP</strong>, all 9 character Tales feature Challengingway bonus dungeons
-          (Lunarians has <strong>2</strong>: Hummingway Home → Stone Face with Proof of Courage).
-          In <strong>WiiWare</strong>, Ceodore&apos;s was merged into Kain&apos;s. In{' '}
-          <strong>3D Remake</strong>, all Challenge Dungeons were removed and their key items moved
-          to True Moon / Earth shops, fixed Adamantite pickups, or enemy drops.
+          On <strong>PSP</strong>, talk to Challengingway after finishing each of the nine character
+          tales to enter its bonus dungeon. The Lunarians have two: win Proof of Courage in
+          Hummingway Home, then visit Stone Face. <strong>WiiWare</strong> combines Ceodore’s and
+          Kain’s tales, with only Kain’s dungeon. The <strong>3D Remake</strong> has no Challenge
+          Dungeons. Look for their rewards in shops, fixed Adamantite spots and enemy drops instead.
         </p>
         <div className="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {CHALLENGE_DUNGEONS_2D.map((cd) => (

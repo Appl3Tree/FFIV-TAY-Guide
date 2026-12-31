@@ -74,16 +74,16 @@ export function CodexView({ editionMode, spoilerSafe, focusedId }: CodexViewProp
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-lunar)]">
-              On-Demand Reference Encyclopedia
+              Reference Guide
             </p>
             <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-              Bestiary ({EDITION_META[editionMode].bestiaryTotal}), BiS Armory &amp; Shops
+              Bestiary ({EDITION_META[editionMode].bestiaryTotal}), Best Gear &amp; Shops
             </h1>
           </div>
           <div className="flex flex-wrap gap-2">
             {[
               { id: 'bestiary', label: `Bestiary (${BESTIARY_ENTRIES.length} Key Foes)` },
-              { id: 'armory', label: `BiS Armory (${ARMORY_ITEMS.length})` },
+              { id: 'armory', label: `Best Gear (${ARMORY_ITEMS.length})` },
               { id: 'shops', label: `Shops (${REGIONAL_SHOPS.length})` },
             ].map((tab) => (
               <button

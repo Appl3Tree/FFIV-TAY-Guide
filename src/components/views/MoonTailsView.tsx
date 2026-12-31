@@ -158,7 +158,8 @@ export function MoonTailsView({
                   {MOON_COMMAND_CLASSIFICATION.attack.join(', ')}
                 </p>
                 <p className="mt-1 text-[var(--ink-secondary)]">
-                  <strong>Moon-Immune:</strong> {MOON_COMMAND_CLASSIFICATION.immune.join(', ')}
+                  <strong>Unaffected by Moon Phase:</strong>{' '}
+                  {MOON_COMMAND_CLASSIFICATION.immune.join(', ')}
                 </p>
               </div>
             </div>
@@ -198,15 +199,15 @@ export function MoonTailsView({
       {subTab === 'tails' && (
         <div className="space-y-3">
           <div className="lunar-callout-amber rounded-xl p-3.5 text-xs text-[var(--ink-primary)]">
-            <strong>Important Anti-Trap Warning:</strong> Unlike FFIV, trading the{' '}
-            <strong>Pink Tail</strong> yields <strong>Pink Armor</strong> (NOT Adamant Armor).
+            <strong>Common Mistake to Avoid:</strong> Unlike Final Fantasy IV, trading the{' '}
+            <strong>Pink Tail</strong> gives <strong>Pink Armor</strong> (not Adamant Armor).
             Adamant Armor requires <strong>3× Adamantite</strong> from Tradingway in{' '}
-            <code>???</code>. For 3D Steam achievement hunters: hold at least{' '}
-            <strong>7 Small Tails unspent</strong> until <code>???</code> opens after clearing the
-            Subterrane, then use the True Moon Surface Float Crystal to return to Earth → Cave of
-            Eblan, save <em>after</em> <code>???</code> is unlocked, trade 7 Small Tails for each
-            colored tail, teleport to <code>???</code> to pop each achievement, and reload (only
-            Pink Tail must be farmed from Flan Princess on Subterrane B5 SE during Full Moon).
+            <strong>???</strong>. Tip for 3D achievement hunters: keep{' '}
+            <strong>7 Small Tails unspent</strong> until <strong>???</strong> opens after the
+            Subterrane, return to Earth via the True Moon Float Crystal, save at Cave of Eblan,
+            trade 7 Small Tails for each colored tail, teleport to <strong>???</strong> to unlock
+            each achievement, and reload (only Pink Tail must be farmed from Flan Princess on
+            Subterrane B5 SE during Full Moon).
           </div>
           <div className="grid gap-3 md:grid-cols-2">
             {TAIL_TRADES.map((tail) => (
@@ -338,13 +339,13 @@ export function MoonTailsView({
         <div className="grid gap-4 lg:grid-cols-2">
           <div className="lunar-card rounded-2xl p-5">
             <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-              Adamantite Ore &amp; Tradingway (<code>???</code>)
+              Adamantite Ore &amp; Tradingway (<strong>???</strong>)
             </h2>
             <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-              Trade costs at Tradingway (2D verified): <strong>3× = Adamant Armor</strong>,{' '}
-              <strong>2× = Adamant Helm</strong>, <strong>2× = Adamant Shield</strong>,{' '}
-              <strong>1× = Adamant Gloves</strong> (budget 2× per Shield in 3D unless confirmed lower in-game). In 2D, farm Adamantite inside Challenge Dungeons
-              before transferring to <em>The Crystals</em>; in 3D, grab all 10 fixed ore spots:
+              Tradingway in <strong>???</strong> takes 3 Adamantite for Adamant Armor, 2 for
+              Adamant Helm and 1 for Adamant Gloves. The Adamant Shield costs 2 in 2D; in 3D, set
+              aside 2 and check the price before trading. Win Adamantite in 2D Challenge Dungeons
+              before starting <em>The Crystals</em>, or collect it from these 10 spots in 3D.
             </p>
             <div className="mt-3 space-y-2">
               {ADAMANTITE_3D_SPOTS.map((spot) => (

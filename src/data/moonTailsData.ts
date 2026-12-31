@@ -19,10 +19,10 @@ export const MOON_PHASES: MoonPhaseInfo[] = [
     storyTriggers: [
       "Edward's Tale: Collect hidden Silver Tail #1 from the boulder inside Antlion's Den.",
       "Edge's Tale: Gekkou's solo infiltration at Impact Crater / Fabul runs under New Moon.",
-      'Rare Spawns: Red Dragon (Red Tail), Behemoth (Purple Tail), Ebony Dragon (Ebony Tail), 2D Gil Bird (Edward CD West 2F).',
+      'Rare encounters: Red Dragon (Red Tail), Behemoth (Purple Tail), Ebony Dragon (Ebony Tail) and Gil Bird (Edward’s 2D Challenge Dungeon, West Passage 2F).',
     ],
     tacticalSummary:
-      'Best phase for Jump, Aim, Big Throw, Ninjutsu, Bardsong, Tenketsu, and Skill-driven Bands — watch reduced White Magic healing (-25%).',
+      'New Moon boosts Jump, Aim, Big Throw, Ninjutsu, Bardsong, Tenketsu and Bands based on these abilities. White Magic healing is 25% weaker, so keep healing items ready.',
   },
   {
     id: 'waxing',
@@ -36,10 +36,10 @@ export const MOON_PHASES: MoonPhaseInfo[] = [
     storyTriggers: [
       "Rydia's Tale (2D): Quarto Puppets spawn in the empty Agart Mine B4 room for Mythril Bolt & Nut.",
       "Edge's Tale: Izayoi's Tower of Trials runs in Waxing Moon — premier Cockatrice summon drop farm.",
-      'Rare Spawns: White Dragon (White Tail), Shadow Dragon (Black Tail), 2D Gil Bird (Edward CD Boss Room 4F).',
+      'Rare encounters: White Dragon (White Tail), Shadow Dragon (Black Tail) and Gil Bird (Edward’s 2D Challenge Dungeon, Tower 2F East).',
     ],
     tacticalSummary:
-      'Safest healing and endurance phase (+25% White Magic; Divine Heal upgrades to Curaja). Also ideal for non-lethal Shiva/Ramuh chipping so Black Magic (-25%) does not overkill.',
+      'Choose Waxing Moon when you need stronger healing. Divine Heal casts Curaja, and weaker Black Magic makes it easier to deal small amounts of damage when trying to rescue Shiva or Ramuh.',
   },
   {
     id: 'full',
@@ -52,10 +52,10 @@ export const MOON_PHASES: MoonPhaseInfo[] = [
     divineHealEffect: 'Curaga + Shell (party)',
     storyTriggers: [
       "Edward's Tale (MANDATORY): Must be Full Moon inside Antlion's Den to obtain the Sand Pearl!",
-      'Rare Spawns: Thunder Dragon (Blue Tail), Flan Princess (Pink Tail), Gold Dragon (Gold Tail), 2D Gil Bird (Palom CD / Edward CD Tower 2F).',
+      'Rare encounters: Thunder Dragon (Blue Tail), Flan Princess (Pink Tail), Gold Dragon (Gold Tail) and Gil Bird (Palom’s 2D Challenge Dungeon or Edward’s Boss Room 4F).',
     ],
     tacticalSummary:
-      'Peak phase for Black Mages (Palom, Rydia, [[SPOILER:Man in Black|Golbez]], Leonora), Infinity, Tri-disaster, and Particle Bomb — physical Attack & Kick drop by -25%.',
+      'Use this phase for stronger Black Magic from Palom, Rydia, [[SPOILER:Man in Black|Golbez]] and Leonora, or Bands such as Infinity, Tri-disaster and Particle Bomb. Attack and Kick are 25% weaker.',
   },
   {
     id: 'waning',
@@ -68,10 +68,10 @@ export const MOON_PHASES: MoonPhaseInfo[] = [
     divineHealEffect: 'Curaga + Protect (party)',
     storyTriggers: [
       "Ceodore's Tale: Strengthens physical Awaken bursts if entered on Waning Moon.",
-      'Rare Spawns: Gray Coeurl (Gray Tail), Green Dragon (Green Tail), 2D Gil Bird (Edward CD Tower 4F).',
+      'Rare encounters: Gray Coeurl (Gray Tail), Green Dragon (Green Tail) and Gil Bird (Edward’s 2D Challenge Dungeon, Tower 4F).',
     ],
     tacticalSummary:
-      'Premier endgame melee burst phase (+25% Attack AND Kick!) for Final Fantasy, Sky Grinder, Advanced Blade, Sword and Fist, and Limit-Ring strikers.',
+      'Attack and Kick are 25% stronger, so use weapon-based Bands like Final Fantasy, Sky Grinder, Advanced Blade or Sword and Fist. Equip Limit Ring if you want to hit for more than 9,999 damage.',
   },
 ];
 
@@ -163,7 +163,7 @@ export const MOON_RARE_SPAWNS: MoonRareSpawn[] = [
     id: 'mrs-quarto-puppet',
     enemyName: 'Quarto Puppet',
     moonPhase: 'waxing',
-    taleLocation: "Rydia's Tale — Agart Mine B4 (empty room)",
+    taleLocation: 'Rydia’s Tale — empty room on Agart Mine B4 (2D) or required fight on B2 after Agartoise (3D)',
     crystalsLocation: 'N/A (Rydia’s Tale only)',
     dropName: 'Mythril Bolt & Mythril Nut (2D) / 2x Mythril Springs mandatory (3D)',
     appliesTo: 'both',
@@ -192,7 +192,7 @@ export const MOON_RARE_SPAWNS: MoonRareSpawn[] = [
     id: 'mrs-gil-bird-waxing',
     enemyName: 'Gil Bird',
     moonPhase: 'waxing',
-    taleLocation: "Edward's Challenge Dungeon — Boss Room 4F",
+    taleLocation: "Edward's Challenge Dungeon — Tower 2F East",
     crystalsLocation: 'N/A (2D Challenge Dungeon only)',
     dropName: 'Gil Bird Egg / High Gil',
     appliesTo: '2d-only',
@@ -201,7 +201,7 @@ export const MOON_RARE_SPAWNS: MoonRareSpawn[] = [
     id: 'mrs-thunder-dragon',
     enemyName: 'Thunder Dragon',
     moonPhase: 'full',
-    taleLocation: "Ceodore's Tale — Mist Cave B1 (also Kain's CD in 2D)",
+    taleLocation: "Ceodore's Tale — Mist Cave B1 (also Kain's Challenge Dungeon in 2D)",
     crystalsLocation: 'Subterrane Lair of the Father B2 (3D) / B11 Large Central Room (2D)',
     dropName: 'Blue Tail',
     appliesTo: 'both',
@@ -214,7 +214,7 @@ export const MOON_RARE_SPAWNS: MoonRareSpawn[] = [
     crystalsLocation: 'Subterrane B5 — SE Room (3D) / SW Cave (2D)',
     dropName: 'Pink Tail',
     appliesTo: 'both',
-    note: 'Cannot be exchanged via Small Tails! Stack 5 Rare Band V2s before farming.',
+    note: 'You cannot buy a Pink Tail with Small Tails. Equip Rare Bands on your party to improve the drop chance.',
   },
   {
     id: 'mrs-gold-dragon',
@@ -230,7 +230,7 @@ export const MOON_RARE_SPAWNS: MoonRareSpawn[] = [
     id: 'mrs-gil-bird-full',
     enemyName: 'Gil Bird',
     moonPhase: 'full',
-    taleLocation: "Palom's CD (Mountain Floor, 9,999 gil) & Edward's CD (Tower 2F)",
+    taleLocation: "Palom's Challenge Dungeon (Mountain Floor, 9,999 gil) or Edward's Challenge Dungeon (Boss Room 4F)",
     crystalsLocation: 'N/A (2D Challenge Dungeon only)',
     dropName: '9,999 Gil / Gil Bird Egg',
     appliesTo: '2d-only',
@@ -253,7 +253,7 @@ export const MOON_RARE_SPAWNS: MoonRareSpawn[] = [
     crystalsLocation: 'Subterrane Lair of the Father B1 (3D) / B9 Second Cave (2D)',
     dropName: 'Green Tail',
     appliesTo: 'both',
-    note: 'Priority #1 tail farm in 3D: stack 5 Rare Band V2s to push rare drop rate from ~0.043% to ~8%!',
+    note: 'Start with this tail in 3D. Trade it for Rare Band V2, then equip that and four regular Rare Bands to find later tails more easily.',
   },
 ];
 
@@ -293,7 +293,7 @@ export const TAIL_TRADES: TailTradeItem[] = [
     crystalsLocation: 'Subterrane B5 — SE Room (3D) / SW Cave (2D)',
     reward3d: 'Pink Armor',
     reward2d: 'Pink Armor',
-    effect: 'Ultimate female armor (NOT Adamant Armor! Adamant Armor requires 3x Adamantite at Tradingway).',
+    effect: 'Strong armor for women. Tradingway charges 3 Adamantite for Adamant Armor instead.',
     achievementTitle: 'Pretty in Pink',
     altAcquisition: 'Drop only — CANNOT be obtained with Small Tails!',
   },
@@ -332,7 +332,7 @@ export const TAIL_TRADES: TailTradeItem[] = [
     crystalsLocation: 'Subterrane Lunar Tunnel West (3D) / B8 Last Cave (2D)',
     reward3d: 'Rapid Ring V2',
     reward2d: 'Rapid Ring V2',
-    effect: 'Significantly speeds up ATB fill and action standby delay.',
+    effect: 'Fills the turn gauge faster and shortens the wait between choosing a move and using it.',
     achievementTitle: 'With a Quickness',
     altAcquisition: '7 Small Tails at Cave of Eblan apprentice',
   },
@@ -345,7 +345,7 @@ export const TAIL_TRADES: TailTradeItem[] = [
     crystalsLocation: 'Subterrane Lair of the Father B1 (3D) / B9 Second Cave (2D)',
     reward3d: 'Rare Band V2',
     reward2d: 'Rare Band V2',
-    effect: 'Increases rare item drop rate (stacks across party up to ~8% rare tail rate with 5 equipped!).',
+    effect: 'Increases the chance of rare item drops. Give Rare Bands to several party members to combine their effects.',
     achievementTitle: 'Affect of the Exotic',
     altAcquisition: '7 Small Tails (best leftover pick after Rainbow Tail!)',
   },
@@ -462,7 +462,7 @@ export const LUSTFUL_LALI_HO_SPOTS: LustfulLaliHoSpot[] = [
     taleLabel: "4. Palom's Tale",
     location: "Troia Town — Pub (King's Bounty Dressing Room)",
     howToGet:
-      'Buy Member’s Writ (3D: 2,500 / 2D: 10,000 gil) → open north-wall secret passage → watch show → open upper-right dressing room chest and CHOOSE "NO" when Leonora asks about it!',
+      'Buy the Member’s Writ for 2,500 gil in 3D or 10,000 gil in 2D. Open the north-wall passage, watch the show and open the chest in the upper-right dressing room. Answer No when Leonora asks about it.',
     missable: true,
   },
   {
@@ -516,7 +516,7 @@ export const ADAMANTITE_3D_SPOTS: {
   note?: string;
 }[] = [
   { id: 'adam-01', taleLabel: "1. Ceodore's Tale", location: 'Mist Cave B2' },
-  { id: 'adam-02', taleLabel: "2. Rydia's Tale", location: 'Agart Mine' },
+  { id: 'adam-02', taleLabel: "2. Rydia's Tale", location: 'Agart Mine B3 — rock room' },
   { id: 'adam-03', taleLabel: "3. Yang's Tale", location: 'Impact Crater — Floor' },
   { id: 'adam-04', taleLabel: "4. Palom's Tale", location: 'Lodestone Cavern B5' },
   { id: 'adam-05', taleLabel: "5. Edge's Tale", location: 'Tower of Babil B3 (upper section)' },
@@ -537,7 +537,7 @@ export const ADAMANTITE_3D_SPOTS: {
     id: 'adam-10',
     taleLabel: "9. The Lunarians' Tale",
     location: 'Lunar Subterrane B10',
-    note: 'Tradingway costs in ??? (2D verified): 3 = Adamant Armor, 2 = Adamant Helm, 2 = Adamant Shield, 1 = Adamant Gloves.',
+    note: 'The last of 10 fixed pieces in the 3D tales.',
   },
 ];
 
@@ -545,7 +545,7 @@ export const BRONZE_TAIL_SPOTS: { id: string; location: string }[] = [
   { id: 'btail-01', location: 'Damcyan Castle — outside flower bed by the eastern tower (top-right)' },
   { id: 'btail-02', location: "Damcyan Castle Storehouse — south stairs from Edward's room, hidden passage south of leftmost bookcase" },
   { id: 'btail-03', location: 'Impact Crater — steam vent right next to Harley' },
-  { id: 'btail-04', location: "Antlion's Den (Damcyan side) — innermost room, secret passage on west side" },
+  { id: 'btail-04', location: "Antlion's Den B1 — check the rock through the east secret wall under the bridge" },
   { id: 'btail-05', location: 'Underground Waterway — Behind the Falls 1F, southwest secret passage' },
   { id: 'btail-06', location: 'Underground Waterway — Underground Falls, massive boulder on western side' },
   { id: 'btail-07', location: 'Underground Waterway — Waterway Entrance South, in water (center-left by bridge, #1 of 2)' },

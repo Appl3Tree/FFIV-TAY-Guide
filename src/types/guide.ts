@@ -41,6 +41,21 @@ export interface RichTextSegment {
   alias?: string;
 }
 
+export interface WalkthroughSystemIntro {
+  title: string;
+  body: string;
+  editions?: readonly EditionMode[];
+}
+
+export interface WalkthroughBonusRoute {
+  title: string;
+  editions: readonly EditionMode[];
+  intro?: string;
+  steps: string[];
+}
+
+export type WalkthroughStep = string | { text: string; editions: readonly EditionMode[] };
+
 export interface WalkthroughPickup {
   id: string;
   name: string;
@@ -73,7 +88,7 @@ export interface InlineShopEntry {
 export interface InlineBossGuide {
   name: string;
   spoilerAlias?: string;
-  hpNote: string;
+  hpNote?: string;
   weaknesses: string;
   moonAdvice: string;
   partyRequirement?: string;
@@ -92,14 +107,16 @@ export interface WalkthroughStop {
   area: string;
   moonTip?: string;
   cutoffWarning?: string;
+  systemIntros?: WalkthroughSystemIntro[];
   editionDelta?: {
-    remake3d: string;
-    psp2d: string;
+    remake3d?: string;
+    psp2d?: string;
     wiiware2d?: string;
   };
   tags: ContentTag[];
   summary: string;
-  steps: string[];
+  steps: WalkthroughStep[];
+  bonusRoute?: WalkthroughBonusRoute;
   pickups: WalkthroughPickup[];
   inlineEnemies: string[];
   inlineShops?: InlineShopEntry[];
@@ -208,7 +225,7 @@ export interface SuperbossEntry {
   spoilerAlias?: string;
   edition: '3d-only' | '2d-psp-only' | '2d-both' | 'both';
   location: string;
-  hpVerified: string;
+  hpVerified?: string;
   unlockOrRequirement: string;
   reward: string;
   keyMechanics: string[];
@@ -238,6 +255,16 @@ export interface BestiaryEntry {
   dropsOrSteal: string;
   tactics: string;
   edition: 'both' | '3d-only' | '2d-only';
+  taleOverrides?: Partial<
+    Record<
+      TaleId,
+      {
+        weaknesses?: string;
+        dropsOrSteal?: string;
+        tactics?: string;
+      }
+    >
+  >;
 }
 
 export interface ArmoryItemEntry {
