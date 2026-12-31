@@ -626,6 +626,7 @@ export const SUPERBOSSES: SuperbossEntry[] = [
     unlockOrRequirement: 'Open the guarded chest on Depths B11.',
     reward: "Hero's Shield (DEF 10, M.DEF 10, +5 all stats, +45% Evade — 'Bodacious Aegis' achievement)",
     keyMechanics: [
+      'Exact 3D HP is not confirmed. One table lists 1 HP, which does not match this fight. Prepare for a long battle.',
       'At Lv. 99, Lunar Leviathan hits the whole party with Tidal Wave. Use Zeus’s Wrath or Heavenly Wrath right away to interrupt its opening attack.',
       'Use Dualcast Thundaga, Lightning summons such as Ramuh or Bands that can deal more than 9,999 damage.',
       'Keep Shell and Haste up and heal with Curaja. Adamant, Blue or Pink Armor helps reduce incoming damage.',
@@ -718,6 +719,7 @@ export const SUPERBOSSES: SuperbossEntry[] = [
     name: 'Gilgamesh',
     edition: '2d-both',
     location: 'Depths B14 (2D PSP / WiiWare)',
+    hpVerified: '99,000 HP (2D)',
     unlockOrRequirement: 'Touch the crystal in the Ruins on Depths B14 in 2D.',
     reward: 'Excalipoor and a Bestiary entry',
     keyMechanics: [
@@ -734,10 +736,12 @@ export const SUPERBOSSES: SuperbossEntry[] = [
     name: 'Lost Babil',
     edition: '2d-psp-only',
     location: '??? via Challengingway (500,000 gil — 2D PSP Complete Collection ONLY!)',
+    hpVerified: 'Torso 60,606 · Right Arm 101,101 · Chest 120,021 · Left Arm 50,505 · Head 80,008 · Systems 6 × 10,000 · Control 40,000 HP (PSP)',
     unlockOrRequirement: 'Beat The Crystals on PSP Complete Collection, then pay Challengingway 500,000 gil in ???. NOT in WiiWare or 3D Remake!',
     reward: '3x Silver Apple, 2x Soma Drop (prestige superboss trophy)',
     keyMechanics: [
       'Requires THREE separate 5-person parties (15 geared heroes!) fighting coordinated phases against the resurrected Giant of Babil.',
+      'Party 1 fights the Torso and Right Arm. Party 2 fights the Chest, Left Arm, and Head. Party 3 fights the three Defense Systems, three Counter Systems, and the Control System.',
       'Build distinct squads: e.g., Party 1 (Classic Final Fantasy crew), Party 2 (Mage Infinity / Pure White Magic squad), Party 3 (Monks/Ninjas/Dwarves — Sword & Fist / Makeshift Cannon / Advent of Phoenix).',
       'Stock 99 Elixirs/X-Potions/Dry Ethers and distribute Adamant/Pink/Blue Armors & Ribbons across all three teams.',
     ],

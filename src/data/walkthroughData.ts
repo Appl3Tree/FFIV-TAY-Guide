@@ -85,6 +85,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     boss: {
       name: 'Sand Worm',
+      hpNote: '350 HP after Awaken (2D)',
       weaknesses: 'Ice and Water are effective, but Ceodore can win with regular attacks.',
       moonAdvice: 'Full Moon opens the Grotto. Save and heal before opening the chest.',
       strategy: [
@@ -169,6 +170,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     inlineEnemies: ['Thunder Dragon', 'Tunneler', 'Goblin'],
     boss: {
       name: 'Tunneler',
+      hpNote: '7,000 HP (2D)',
       weaknesses: 'Lightning and Water. Cross Slash also works well.',
       moonAdvice: 'Waning Moon boosts Attack by 25%, which makes Cross Slash stronger.',
       strategy: [
@@ -250,6 +252,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     boss: {
       name: 'Demon Wall',
+      hpNote: '8,000 HP (2D)',
       weaknesses: 'No elemental weakness, but Slow buys you time.',
       moonAdvice: 'Full Moon makes Rydia’s Black Magic 25% stronger.',
       strategy: [
@@ -323,6 +326,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     inlineEnemies: ['Quarto Puppet', 'Green Dragon', 'Agartoise', 'Titan'],
     boss: {
       name: 'Agartoise',
+      hpNote: '6,000 HP (2D)',
       weaknesses: 'Ice cancels the fire charge. Physical attacks during the charge trigger Blaze.',
       moonAdvice: 'Full Moon makes Blizzara stronger, but you can cancel the fire charge in any phase.',
       strategy: [
@@ -378,6 +382,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     boss: {
       name: 'Mom Bomb',
+      hpNote: '11,000 HP (2D)',
       weaknesses: 'Use Kick to hit all six smaller bombs after she splits.',
       moonAdvice: 'Waning Moon boosts Attack and Kick by 25% for both parts of the fight.',
       strategy: [
@@ -612,6 +617,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     inlineEnemies: ['Ricardo Mage', 'Mindflayer', 'Dark Elf', 'Dark Dragon', 'Mysterious Girl'],
     boss: {
       name: 'Dark Elf',
+      hpNote: '25,000 HP (2D)',
       weaknesses: 'Fire and Holy. Use Particle Bomb once you learn it.',
       moonAdvice: 'Full Moon boosts Black Magic by 25%. Use Bluff before Palom casts Fira or Firaga.',
       strategy: [
@@ -991,7 +997,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       intro: 'Reload your Clear Data and enter the Challenge Dungeon in northwest Kaipo under New Moon with Gil Band equipped and about 5,000 gil on hand (any profit above your starting gil resets when you leave). Your goal is 50,000 gil inside one run to open the top chest.',
       steps: [
         'Lend the girl 5,000 gil on Lobby 2F. Climb to Tower 3F and enter Boss Room 3F to pay one cheap toll while nearly broke. In Chocobo Chamber 3F, stop talking to the birds once you have gained 8,000 or 10,000 gil so you do not risk losing 10,000.',
-        'Defeat Flamehound in Boss Room 3F for 4,500 gil and Bard’s Lyre. Sell the lyre on Merchant Square 2F for 5,000–6,000 gil. Under New Moon, defeat Gil Bird in West Passage 2F for about 1,500 gil and a Gil Bird Egg. Sell the egg at central Merchant Square 1F for 10,000–15,000 gil.',
+        'Defeat Flamehound in Boss Room 3F for 4,500 gil and Bard’s Lyre. Sell the lyre on Merchant Square 2F for 5,000–6,000 gil. Under New Moon, fight Gil Bird in West Passage 2F. Depending on the bird, the base payout is 999 or 9,999 gil. Take any Gil Bird Egg you get to the buyer on Merchant Square 1F for 10,000–15,000 gil.',
         'Defeat the Great Chamber bandit (3,000 gil), Boss Room B1 Steel Golem via the west secret wall (9,000 gil, weak to Ice), and Alcove 2F bandit (4,500 gil). Sell Poet’s Notebook and Whisperweed Seed on Merchant Square 1F, collect your repayment from the girl, ride the east elevator to Boss Room 4F to defeat Belphegor (7,500 gil, weak to Holy), and open the 50,000-gil chest for Adamantite, Level Band, Muse Harp, Ice Whip, Circular Hat, Exorcist Gown or Professor’s Robe. (Gil Bird rooms by phase: New = West Passage 2F; Waxing = Tower 2F East; Full = Boss Room 4F; Waning = Tower 4F.)',
       ],
     },
@@ -1239,6 +1245,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     inlineEnemies: ['Count Malboro', 'Leviathan', "Zeromus's Malice"],
     boss: {
       name: "Zeromus's Malice",
+      hpNote: '65,498 HP (2D; ends around 30,000 damage)',
       weaknesses: 'Holy, Flare and Double Black Magic.',
       moonAdvice: 'Waxing Moon (+25% White Magic) boosts Fusoya’s Curaja and Holy; Full Moon boosts Black Magic bursts.',
       strategy: [
@@ -1271,9 +1278,9 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       },
     ],
     moonTip: 'Use Waxing Moon for stronger healing and weaker Black Magic. That makes it easier to control damage against Eidolons you are trying to rescue.',
-    cutoffWarning: 'Go to Fabul before Kaipo and spare the Sylphs. Visit Mysidia for Ramuh and Porom before Agart. Stop attacking Ramuh, Shiva and Ifrit when the steps below tell you to. Save 14 Small Tails for the Rainbow Tail before buying any other tail.',
+    cutoffWarning: 'Go to Fabul before Kaipo. In 2D, spare the Sylphs. Visit Mysidia for Ramuh and Porom before Agart. Stop attacking Ramuh, Shiva and Ifrit when the steps below tell you to. Save 14 Small Tails for the Rainbow Tail before buying any other tail.',
     editionDelta: {
-      remake3d: 'Fight Marquis Malboro before leaving Earth, even if you plan to return later. For Kaipo’s three Sylph Bestiary entries (#159–#161), keep a save before fighting them and reload it if Rydia does not regain Sylph.',
+      remake3d: 'Fight Marquis Malboro before leaving Earth, even if you plan to return later. In Kaipo, beat the Sylphs for Bestiary #159–#161, not for EXP: they give none. The iOS and Steam routes report that Rydia can still learn Sylph afterward. Keep a save before the fights in case you need to reload.',
       psp2d: 'After you free the Eidolons, entering Baron Castle is the point of no return for Earth. Finish your searches and trades in the Cave of Eblan first.',
     },
     tags: ['Base Story', 'Permanent Missable'],
@@ -1288,7 +1295,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       'Take Luminous Robe from the crater south of Mythril and north of Mt. Ordeals. In the cave southeast of Mt. Ordeals, check the crate for a Small Tale, open the Elixir chest and walk through the east wall under the archway for Small Tail #9. In the island clearing southwest of Mt. Ordeals, open the chest for a fight with Armor Construct and a Ribbon. Use Stop, Quake or strong spells other than Lightning, which it counters with Stop.',
       'Search the lone trees north and east of Eblan’s island for Small Tails #10 and #11. Search clearings east and north of Troia for #12 and #13. In the north clearing, Ice Whip is through the hidden trees to the east and the tail is in the west bush. In the clearing south of Troia between three craters, use Spider Silk and Stop against the three Dark Sages in the chest for Mage Masher. At the lone tree east of Agart, cast Stop on the two Mini Satans accompanying Fell Knight to win Diamond Armor.',
       'Visit the Fabul throne room first. Sheila gives you the Frying Pan and Ladle. Check the throne-room pot for X-Potion and the east floor switch for Phoenix Down, Cottage and Decoy. Take Hermes Sandals, Cross, Phoenix Down and Bronze Hourglass from the West Tower. In the East Tower, take Bacchus’s Wine on 2F and Hi-Potion and Small Tail #15 on 3F.',
-      'Fly to Kaipo, buy Spider Silks at the inn and inspect the graves. Do not defeat all three Sylphs. Go to the northeast house and use Frying Pan on Yang and Ladle on Ursula to wake them and regain Sylph. Visit Damcyan Castle next. You can fight or bypass the Antlion; Harley boards the Falcon. Search the jail and basement for Diamond Shield, three X-Potions and Fangs. Check Harley’s bookcase for Small Tail #14.',
+      'Fly to Kaipo, buy Spider Silks at the inn and inspect the graves. In 2D, leave the Sylphs alive. Go to the northeast house and use the Frying Pan on Yang and the Ladle on Ursula. Waking them teaches Rydia Sylph, which damages one enemy and heals all allies without draining HP, even against undead. Visit Damcyan Castle next. You can fight or bypass the Antlion; Harley boards the Falcon. Search the jail and basement for Diamond Shield, three X-Potions and Fangs. Check Harley’s bookcase for Small Tail #14.',
       'Go to Mysidia before Agart. Wear Diamond gear for Lightning resistance and have [[SPOILER:Man in Black|Golbez]] use Taunt. Deal a little damage at a time to Ramuh with Firaga, Sylph or regular attacks, but never use Lightning. Stop all attacks the moment Rydia calls out so he rejoins. Recruit Porom in the Hall of Prayers.',
       'Fly to Agart after recruiting Porom. She casts Float during the fight to protect everyone from Titan’s Gaia’s Wrath. If you go to Agart first, Titan knocks you down into Agart Subterrane. Deal damage carefully so you can recover Titan rather than defeat him. Take Gaia Drum from the northwest grass and Small Tail #16 from the observatory globe. The central well leads to Agart Subterrane: take Decoy and Diamond Armlet on B1, and Ogrekiller and, in 2D, the Golden Apple behind the east wall on B2.',
       'At Troia, take Small Tail #18 behind the armory. Search the northwest grass by the pond for Ether, Dry Ether, Decoy and X-Potion, then check the frozen castle. In Lodestone Cavern the magnetic field is gone. Take Recovery Rod and Unicorn Horn on B1, Coeurl Whisker, Cottage and Hermes Sandals on B2, and Silver Hourglass, Diamond Helm, Dry Ether and Cottage on B3. On B4, take Diamond Gloves and check the Crystal Room skeleton for Small Tail #19. Use the invisible path off the B4 bridge to B5 for Light Curtain, Remedy and White Fang.',
@@ -1318,7 +1325,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         id: 'eid-sylph',
         name: 'Sylph (Eidolon — Fabul Pan & Ladle → Kaipo)',
-        location: 'Fabul Throne Room (Frying Pan + Ladle) → wake Yang & Ursula in Kaipo NE house (do NOT kill Sylphs!)',
+        location: 'Fabul throne room (Frying Pan and Ladle), then wake Yang and Ursula in Kaipo’s northeast house. Spare the Sylphs in 2D.',
         missable: true,
         category: 'eidolon',
       },
@@ -1379,6 +1386,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     boss: {
       name: 'Shiva',
+      hpNote: '24,800 HP (2D)',
       weaknesses: 'Fire. Use it to bring Shiva to her senses, not to defeat her.',
       moonAdvice: 'Waxing Moon boosts White Magic and weakens Black Magic by 25%. Weaker Fira is safer here.',
       partyRequirement: 'Rydia (plus Man in Black / Fire caster)',
@@ -1557,7 +1565,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     steps: [
       'On Depths B1F, stock up at the Namingway/Hummingway shop (X-Potions, Cottages, Dry Ethers, Elixirs and Fuma Shurikens), heal on the free glass tile, and ride the Interdimensional Elevator back to the Lunar Whale.',
       'Open the Lunar Whale elevator, flip to Page 2, and teleport to ???. Climb to the 2nd floor bed for Lustful Lali-Ho #8 (completing the set of 8 magazines).',
-      'Tradingway charges 3 Adamantite for Adamant Armor (50 Defense, 20 Magic Defense, +5 to all stats), 2 for Adamant Helm, and 1 for Adamant Gloves. The Adamant Shield costs 2 in 2D. If you are playing 3D, budget 2 for the shield and check the price before trading. Everyone except Calca and Brina can equip it.',
+      'In both 2D and 3D, Tradingway charges 3 Adamantite for Adamant Armor (50 Defense, 20 Magic Defense, +5 to all stats), 2 each for the Adamant Helm and Adamant Shield, and 1 for Adamant Gloves. Everyone except Calca and Brina can equip the shield.',
       'Trade Rainbow Tail for Limit Ring, which lets the wearer deal more than 9,999 damage. Trade Pink Tail for Pink Armor, not Adamant Armor. The Tail Collector also takes Gold, Black, Green and other colored Tails.',
       in3d('If you saved 7 Small Tails for achievements, return to Earth through the Float Crystal now that ??? is open. Save, buy a colored tail from the apprentice, take it to the Tail Collector to earn its achievement, then reload the same save to try a different tail. Pink Tail cannot be bought this way.'),
       in2d('Optional 2D Secret — Developers’ Office (northwest secret wall on ??? 1F): talk to the soldier at the table once for a spare Lustful Lali-Ho, toss Lustful Lali-Hos into the north pot to challenge Takashi Tokita for Discovery Books (+50 Max MP each), talk repeatedly to Akira Oguro in the east room for 10 Hi-Potions, and weave through the northwest secret wall to the kitten for free full healing.'),

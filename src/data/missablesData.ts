@@ -25,13 +25,13 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
     taleLabel: "2. Rydia's Tale",
     severity: 'critical',
     appliesTo: 'both',
-    cutoffPoint: 'Departing the Underworld after Sealed Cave (loot cutoff) / Killing all 3 Sylphs in Kaipo during The Crystals (Eidolon cutoff).',
+    cutoffPoint: 'Leaving the Underworld after Sealed Cave closes the treasure route. In 2D, defeating all three Sylphs in Kaipo during The Crystals can cost the summon.',
     consequence:
       'Leaving the Underworld closes off Sylph Cave treasure (Horned Helmet, Mage’s Robe, Healing Rod and two pieces of Kokkol Ore) and Kokkol’s Forge. In 2D, defeating all three Sylphs in Kaipo also costs you the summon. In 3D, you need Sylph for both summon achievements, so keep a save before attempting the Sylph fights for the Bestiary.',
     howToSecure: [
       'In Rydia’s Tale BEFORE exiting Sealed Cave: loot Sylph Cave (both north & south loops) and finish Kokkol’s Forge upgrades (Dancing Dagger / Tomahawk). Note: Sylphs are petrified here — you do not gain the summon yet.',
       'Bonus in Rydia’s Tale: farm the Goblin hidden summon drop on Sylph Cave B2 (3-Goblin battle) or Passage of the Eidolons B1 (4-Goblin battle).',
-      'In The Crystals, get the Frying Pan and Ladle from Sheila in Fabul’s throne room. Leave the Sylphs alive and use the items on Yang and Ursula in Kaipo’s northeast house. In 3D, save before fighting the Sylphs for the Bestiary and reload if you do not get the summon back.',
+      'In The Crystals, get the Frying Pan and Ladle from Sheila in Fabul’s throne room. Use them on Yang and Ursula in Kaipo’s northeast house. In 2D, spare the Sylphs. In 3D, beating them registers all three for the Bestiary without awarding EXP. Rydia can reportedly still learn Sylph afterward; save before the fights to be safe.',
     ],
     tags: ['Permanent Missable'],
   },

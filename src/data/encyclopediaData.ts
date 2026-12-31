@@ -884,8 +884,8 @@ export const ARMORY_ITEMS: ArmoryItemEntry[] = [
     slot: 'Shield',
     users: 'Everyone except Calca & Brina',
     statsSummary: '15 Defense, 15 Magic Defense, 50% evasion and +5 to all stats. Resists Ice, Silence, Mini, Confuse and Curse. Even mages who normally cannot wear shields can equip it.',
-    source3d: 'Tradingway in ??? — budget 2 Adamantite and check the price before trading.',
-    source2d: 'Tradingway in ??? — 2 Adamantite.',
+    source3d: 'Tradingway in ??? — 2× Adamantite.',
+    source2d: 'Tradingway in ??? — 2× Adamantite.',
   },
 
   // Helms

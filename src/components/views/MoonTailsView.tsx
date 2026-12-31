@@ -7,6 +7,7 @@ import {
   MOON_PHASES,
   MOON_RARE_SPAWNS,
   SMALL_TAIL_SPOTS,
+  TAIL_DROP_RATES_2D,
   TAIL_TRADES,
 } from '../../data/moonTailsData';
 import type { EditionMode, MoonPhaseId } from '../../types/guide';
@@ -209,6 +210,42 @@ export function MoonTailsView({
             each achievement, and reload (only Pink Tail must be farmed from Flan Princess on
             Subterrane B5 SE during Full Moon).
           </div>
+          <div className="lunar-card rounded-2xl p-4 text-xs">
+            <h2 className="font-display text-sm font-bold text-[var(--ink-primary)]">
+              PSP (2D) Tail-Drop &amp; Rare Band Slot Odds
+            </h2>
+            <p className="mt-1 text-[var(--ink-secondary)]">
+              {TAIL_DROP_RATES_2D.triggerFormula} {TAIL_DROP_RATES_2D.slotModifierFormula}
+            </p>
+            <div className="mt-2.5 overflow-x-auto">
+              <table className="w-full border-collapse text-left font-mono text-[11px]">
+                <thead>
+                  <tr className="border-b border-[var(--border-subtle)] text-[var(--ink-muted)]">
+                    <th className="py-1.5 pr-3">Setup</th>
+                    <th className="py-1.5 pr-3">Slot 1</th>
+                    <th className="py-1.5 pr-3">Slot 2</th>
+                    <th className="py-1.5 pr-3">Slot 3</th>
+                    <th className="py-1.5">Slot 4 (Rare Tail)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border-subtle)] text-[var(--ink-secondary)]">
+                  {TAIL_DROP_RATES_2D.rows.map((row) => (
+                    <tr key={row.setup}>
+                      <td className="py-1.5 pr-3 font-sans font-semibold text-[var(--ink-primary)]">
+                        {row.setup}
+                      </td>
+                      <td className="py-1.5 pr-3">{row.slot1}</td>
+                      <td className="py-1.5 pr-3">{row.slot2}</td>
+                      <td className="py-1.5 pr-3">{row.slot3}</td>
+                      <td className="py-1.5 font-semibold text-[var(--accent-amber)]">
+                        {row.slot4}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
           <div className="grid gap-3 md:grid-cols-2">
             {TAIL_TRADES.map((tail) => (
               <label
@@ -342,10 +379,10 @@ export function MoonTailsView({
               Adamantite Ore &amp; Tradingway (<strong>???</strong>)
             </h2>
             <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-              Tradingway in <strong>???</strong> takes 3 Adamantite for Adamant Armor, 2 for
-              Adamant Helm and 1 for Adamant Gloves. The Adamant Shield costs 2 in 2D; in 3D, set
-              aside 2 and check the price before trading. Win Adamantite in 2D Challenge Dungeons
-              before starting <em>The Crystals</em>, or collect it from these 10 spots in 3D.
+              In 2D and 3D, Tradingway in <strong>???</strong> takes 3 Adamantite for Adamant Armor,
+              2 each for Adamant Helm and Adamant Shield, and 1 for Adamant Gloves. Win Adamantite
+              in 2D Challenge Dungeons before starting <em>The Crystals</em>, or collect it from
+              these 10 spots in 3D.
             </p>
             <div className="mt-3 space-y-2">
               {ADAMANTITE_3D_SPOTS.map((spot) => (

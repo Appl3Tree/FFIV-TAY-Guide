@@ -345,7 +345,7 @@ export const TAIL_TRADES: TailTradeItem[] = [
     crystalsLocation: 'Subterrane Lair of the Father B1 (3D) / B9 Second Cave (2D)',
     reward3d: 'Rare Band V2',
     reward2d: 'Rare Band V2',
-    effect: 'Increases the chance of rare item drops. Give Rare Bands to several party members to combine their effects.',
+    effect: 'Makes rare drops more likely after an enemy rolls a drop. You can combine Rare Bands on different party members.',
     achievementTitle: 'Affect of the Exotic',
     altAcquisition: '7 Small Tails (best leftover pick after Rainbow Tail!)',
   },
@@ -556,3 +556,46 @@ export const BRONZE_TAIL_SPOTS: { id: string; location: string }[] = [
 
 export const EDWARD_TAIL_EXCHANGE_NOTE =
   'Plus 2 fixed Silver Tails: Antlion’s Den boulder during New Moon + Baron Weapon/Armor Shop secret passage (slip behind the LEFT vendor!). That gives 10 Bronze + 2 Silver — farm just 5 more Bronze Tails (or 1 Silver) from Waterway Gators/Splashers or Antlion’s Den Adamantoises, then trade 5:1 Bronze→Silver→Gold at the Kaipo-entrance Waterway apprentice for a Gold Tail (Gil Band V2)!';
+
+export interface TailDropRateRow {
+  setup: string;
+  slot1: string;
+  slot2: string;
+  slot3: string;
+  slot4: string;
+}
+
+export const TAIL_DROP_RATES_2D: {
+  triggerFormula: string;
+  slotModifierFormula: string;
+  rows: readonly TailDropRateRow[];
+} = {
+  triggerFormula:
+    'On PSP, Treasure Bands help an enemy drop an item in the first place. If its base chance is p%, add about 0.5p% per Treasure Band and 0.6p% per Treasure Band V2.',
+  slotModifierFormula:
+    'Once an item drops, Rare Bands make the rarer slots more likely. The shift is floor(51 × (2 × number of Rare Bands + 3 × number of Rare Bands V2) / 8). These odds are reported for PSP only (not confirmed on WiiWare or 3D).',
+  rows: [
+    {
+      setup: 'Base (0 Rare Bands)',
+      slot1: '119/256 (~46.5%)',
+      slot2: '80/256 (~31.3%)',
+      slot3: '44/256 (~17.2%)',
+      slot4: '13/256 (~5.1%)',
+    },
+    {
+      setup: '1 Rare Band',
+      slot1: '107/256 (~41.8%)',
+      slot2: '68/256 (~26.6%)',
+      slot3: '62/256 (~24.2%)',
+      slot4: '19/256 (~7.4%)',
+    },
+    {
+      setup: '1 Rare Band V2',
+      slot1: '100/256 (~39.1%)',
+      slot2: '61/256 (~23.8%)',
+      slot3: '73/256 (~28.5%)',
+      slot4: '22/256 (~8.6%)',
+    },
+  ],
+};
+
