@@ -53,7 +53,7 @@ export const PLAYABLE_CHARACTERS: PlayableCharacterEntry[] = [
     originLabel: "1. Ceodore's / 8. Kain's Tale",
     role: 'Engineer Bruiser / Instant-Death Enabler',
     commands: ['Attack', 'Analyze', 'Risk Strike'],
-    unlockNote: 'Equips Axes/Hammers for Vibra Prime & Double Tomahawk; pairs with Kain for Aiming Trust (100% Instant Death on non-immune foes).',
+    unlockNote: 'Equips Axes/Hammers for Vibra Prime & Double Tomahawk; pairs with Kain for Aiming Thrust (100% Instant Death on non-immune foes).',
   },
   {
     id: 'char-rydia',
@@ -558,7 +558,7 @@ export const BAND_ABILITIES: BandAbilityEntry[] = [
   },
   {
     id: 'band-aiming-trust',
-    name: 'Aiming Trust',
+    name: 'Aiming Thrust',
     members: ['Kain', 'Cid'],
     commands2d: 'Kain (Jump) + Cid (Analyze)',
     mpCost: 12,

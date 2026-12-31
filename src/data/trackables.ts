@@ -91,7 +91,7 @@ const ADAMANTITE_TRACKABLES: TrackableItem[] = [
 
 const EIDOLON_TRACKABLES: TrackableItem[] = [
   { id: 'eid-dragon', label: 'Eidolon: Dragon (Story)', category: 'eidolon', taleId: 'rydia', edition: 'both' },
-  { id: 'eid-sylph', label: 'Eidolon: Sylph (Sylph Cave — Underworld Cutoff)', category: 'eidolon', taleId: 'rydia', missable: true, edition: 'both' },
+  { id: 'eid-sylph', label: 'Eidolon: Sylph (Fabul Pan/Ladle → Kaipo; Do Not Kill Sylphs)', category: 'eidolon', taleId: 'crystals', missable: true, edition: 'both' },
   { id: 'eid-ramuh', label: 'Eidolon: Ramuh (Mysidia FIRST — Non-Lethal)', category: 'eidolon', taleId: 'crystals', missable: true, edition: 'both' },
   { id: 'eid-titan', label: 'Eidolon: Titan (Agart — After Mysidia)', category: 'eidolon', taleId: 'crystals', missable: true, edition: 'both' },
   { id: 'eid-ifrit', label: 'Eidolon: Ifrit (Eblan — Story)', category: 'eidolon', taleId: 'crystals', edition: 'both' },

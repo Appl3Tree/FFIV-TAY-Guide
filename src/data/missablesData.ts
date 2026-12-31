@@ -20,18 +20,18 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
   },
   {
     id: 'miss-02',
-    title: 'Sylph Eidolon & Underworld Point of No Return',
+    title: 'Underworld Cutoff (Sylph Cave Loot) & Sylph Eidolon Recovery (Kaipo)',
     taleId: 'rydia',
     taleLabel: "2. Rydia's Tale",
     severity: 'critical',
     appliesTo: 'both',
-    cutoffPoint: 'Departing the Underworld for the Overworld after clearing Sealed Cave.',
+    cutoffPoint: 'Departing the Underworld after Sealed Cave (loot cutoff) / Killing all 3 Sylphs in Kaipo during The Crystals (Eidolon cutoff).',
     consequence:
-      'The Underworld cannot be revisited in Rydia’s Tale. Missing Sylph Cave permanently loses the Sylph Eidolon (and blocks both Eidolon achievements).',
+      'Leaving the Underworld locks out Sylph Cave chests (Horned Helmet, Mage’s Robe, Healing Rod, Kokkol Ore ×2) and Kokkol’s Forge. In The Crystals (Stop 19), killing all 3 Sylphs in Kaipo permanently loses the Sylph Eidolon and blocks both Eidolon achievements!',
     howToSecure: [
-      'After recruiting Luca at Dwarven Castle, fly the Falcon to the northwest corner of the Underworld BEFORE finishing Sealed Cave.',
-      'Clear Sylph Cave and exit via the 2nd floor of the Sylph house to recruit Sylph.',
-      'Bonus: farm the Goblin hidden summon drop on Sylph Cave B2 (3-Goblin battle) while you are here.',
+      'In Rydia’s Tale BEFORE exiting Sealed Cave: loot Sylph Cave (both north & south loops) and finish Kokkol’s Forge upgrades (Dancing Dagger / Tomahawk). Note: Sylphs are petrified here — you do not gain the summon yet.',
+      'Bonus in Rydia’s Tale: farm the Goblin hidden summon drop on Sylph Cave B2 (3-Goblin battle) or Passage of the Eidolons B1 (4-Goblin battle).',
+      'In The Crystals (Stop 19): DO NOT kill the Sylphs! Get Frying Pan & Ladle from Sheila in Fabul Throne Room and use them on Yang & Ursula in Kaipo’s NE house to recover Sylph.',
     ],
     tags: ['Permanent Missable'],
   },
@@ -209,13 +209,13 @@ export const MISSABLE_CUTOFFS: MissableCutoff[] = [
   },
   {
     id: 'miss-13',
-    title: 'True Ending Survival Gate — Dark Knight Battle (Subterrane B12)',
+    title: 'True Ending Survival Gate — Dark Knight Battle (Subterrane B13 2D / B12 3D)',
     spoilerAlias: 'Dark Knight Battle',
     taleId: 'crystals',
     taleLabel: '10. The Crystals',
     severity: 'critical',
     appliesTo: 'both',
-    cutoffPoint: 'Entering the Subterrane B12 Dark Knight battle without ALL FOUR required heroes.',
+    cutoffPoint: 'Entering the Subterrane B13 (2D) / B12 (3D) Dark Knight battle without ALL FOUR required heroes.',
     consequence:
       'Without [[SPOILER:Man in Black|Golbez]] + Cecil + Rosa + Ceodore ALL in the active party, [[SPOILER:Man in Black|Golbez]] PERMANENTLY DIES (triggering the alternate Profound Darkness scene) and permanently locks out his Bands, all level-cap achievements (All Grown Up / Mid-Life Crisis / Over the Hill), and 100% completion!',
     howToSecure: [

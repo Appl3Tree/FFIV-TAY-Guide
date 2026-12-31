@@ -341,9 +341,9 @@ export function MoonTailsView({
               Adamantite Ore &amp; Tradingway (<code>???</code>)
             </h2>
             <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-              Trade costs at Tradingway: <strong>3× = Adamant Armor</strong>,{' '}
-              <strong>2× = Adamant Helm</strong>, <strong>1× = Adamant Shield</strong>,{' '}
-              <strong>1× = Adamant Gloves</strong>. In 2D, farm Adamantite inside Challenge Dungeons
+              Trade costs at Tradingway (2D verified): <strong>3× = Adamant Armor</strong>,{' '}
+              <strong>2× = Adamant Helm</strong>, <strong>2× = Adamant Shield</strong>,{' '}
+              <strong>1× = Adamant Gloves</strong> (budget 2× per Shield in 3D unless confirmed lower in-game). In 2D, farm Adamantite inside Challenge Dungeons
               before transferring to <em>The Crystals</em>; in 3D, grab all 10 fixed ore spots:
             </p>
             <div className="mt-3 space-y-2">

@@ -537,7 +537,7 @@ export const ADAMANTITE_3D_SPOTS: {
     id: 'adam-10',
     taleLabel: "9. The Lunarians' Tale",
     location: 'Lunar Subterrane B10',
-    note: 'Tradingway costs in ???: 3 = Adamant Armor, 2 = Adamant Helm, 1 = Adamant Shield or Gloves.',
+    note: 'Tradingway costs in ??? (2D verified): 3 = Adamant Armor, 2 = Adamant Helm, 2 = Adamant Shield, 1 = Adamant Gloves.',
   },
 ];
 
