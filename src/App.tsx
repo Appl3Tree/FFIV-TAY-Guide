@@ -270,10 +270,13 @@ export function App() {
             </div>
           </div>
 
-          {/* Desktop Horizontal Navigation Bar */}
+        </header>
+
+        {/* Desktop Horizontal Navigation Bar — scrolls naturally with content */}
+        <div className="lunar-topbar hidden border-b border-[var(--border-subtle)] lg:block">
           <nav
             aria-label="Primary guide sections"
-            className="mx-auto hidden max-w-7xl items-center gap-0.5 overflow-x-auto px-4 pb-2.5 lg:flex"
+            className="mx-auto flex max-w-7xl items-center gap-0.5 overflow-x-auto px-4 py-2"
           >
             {NAV_TABS.map((tab) => {
               const active = guide.companion.activeTab === tab.id;
@@ -301,7 +304,7 @@ export function App() {
               ← FF Hub
             </a>
           </nav>
-        </header>
+        </div>
 
         {/* Main Content Viewport */}
         <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">

@@ -229,7 +229,7 @@ export function HubView({
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-lunar)]">
-              Chapter-by-Chapter Telemetry
+              Progress by Tale
             </p>
             <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
               All 10 Playable Tales
