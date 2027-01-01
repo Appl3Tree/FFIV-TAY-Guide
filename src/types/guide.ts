@@ -267,6 +267,46 @@ export interface BestiaryEntry {
   >;
 }
 
+export interface NumberedBestiary2DEntry {
+  id: string;
+  number: number;
+  name: string;
+  spoilerAlias?: string;
+  category: 'Regular' | 'Rare Moon Spawn' | 'Boss' | 'Superboss';
+  taleIds: TaleId[];
+  taleLabels: string[];
+  location: string;
+  moonPhase?: MoonPhaseId;
+  hp: string;
+  exp: string;
+  gil: string;
+  enemyType?: string;
+  weaknesses: string;
+  dropsOrSteal: string;
+  editionTag: '2d-both' | 'psp-only';
+  removedIn3d?: boolean;
+  note?: string;
+}
+
+export interface NumberedBestiary3DEntry {
+  id: string;
+  taleId: TaleId;
+  taleLabel: string;
+  number: number;
+  name: string;
+  spoilerAlias?: string;
+  category: 'Regular' | 'Rare Moon Spawn' | 'Boss' | 'Superboss';
+  location: string;
+  moonPhase?: MoonPhaseId;
+  missable?: boolean;
+  missableNote?: string;
+  weaknesses: string;
+  dropsOrSteal: string;
+  hpNote?: string;
+  exclusive3d?: boolean;
+  note?: string;
+}
+
 export interface ArmoryItemEntry {
   id: string;
   name: string;

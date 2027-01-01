@@ -19,9 +19,24 @@ export interface SearchDoc {
   _titleLower?: string;
   _subtitleLower?: string;
   _keywordsLower?: string;
+  _safeTitleLower?: string;
+  _safeSubtitleLower?: string;
+  _safeKeywordsLower?: string;
 }
 
 const SPOILER_RE = /\[\[SPOILER:([^|\]]+)\|([^\]]+)\]\]/g;
+
+function redactKnownSpoilers(input: string): string {
+  return input
+    .replace(/\bZeromus['’]s Malice\b/gi, "Lunarians' Tale Climax Boss")
+    .replace(/\bZeromus\b/gi, 'Climax Boss')
+    .replace(/\bDark Knight Cecil\b/gi, 'Dark Knight')
+    .replace(/\bDark Kain\b/gi, 'Kain?')
+    .replace(/\bThe Creator\b/gi, 'Final Boss')
+    .replace(/\bCreator[123]?\b/g, 'Final Boss')
+    .replace(/\bMaenad[12]?\b/gi, 'Mysterious Girl')
+    .replace(/\bGolbez\b/gi, 'Man in Black');
+}
 
 interface CreateSearchDocInput {
   id: string;
@@ -37,13 +52,23 @@ interface CreateSearchDocInput {
 
 function createSearchDoc(input: CreateSearchDocInput): SearchDoc {
   const title = resolveSpoilerString(input.rawTitle, false);
-  const spoilerSafeTitle = resolveSpoilerString(input.rawSpoilerSafeTitle ?? input.rawTitle, true);
+  const spoilerSafeTitle = redactKnownSpoilers(
+    resolveSpoilerString(input.rawSpoilerSafeTitle ?? input.rawTitle, true),
+  );
   const subtitle = resolveSpoilerString(input.rawSubtitle, false);
-  const spoilerSafeSubtitle = resolveSpoilerString(input.rawSpoilerSafeSubtitle ?? input.rawSubtitle, true);
+  const spoilerSafeSubtitle = redactKnownSpoilers(
+    resolveSpoilerString(input.rawSpoilerSafeSubtitle ?? input.rawSubtitle, true),
+  );
   const keywords = input.rawKeywords.replace(SPOILER_RE, '$1 $2').toLowerCase();
+  const safeKeywords = redactKnownSpoilers(
+    resolveSpoilerString(input.rawKeywords, true),
+  ).toLowerCase();
   const _titleLower = title.toLowerCase();
   const _subtitleLower = subtitle.toLowerCase();
   const _keywordsLower = keywords;
+  const _safeTitleLower = spoilerSafeTitle.toLowerCase();
+  const _safeSubtitleLower = spoilerSafeSubtitle.toLowerCase();
+  const _safeKeywordsLower = safeKeywords;
 
   return {
     id: input.id,
@@ -59,6 +84,9 @@ function createSearchDoc(input: CreateSearchDocInput): SearchDoc {
     _titleLower,
     _subtitleLower,
     _keywordsLower,
+    _safeTitleLower,
+    _safeSubtitleLower,
+    _safeKeywordsLower,
   };
 }
 
@@ -76,7 +104,12 @@ function buildCoreSearchDocs(): SearchDoc[] {
         rawSpoilerSafeSubtitle: `${tale.lead} • ${tale.bestiary3dCount} 3D Bestiary entries`,
         tab: 'walkthrough',
         targetId: tale.id,
-        rawKeywords: [tale.label, tale.shortLabel, tale.lead, tale.spoilerLead ?? '', tale.wiiwareNote ?? ''].join(' '),
+        rawKeywords: [
+          tale.label,
+          tale.shortLabel,
+          tale.spoilerLead ? `[[SPOILER:${tale.lead}|${tale.spoilerLead}]]` : tale.lead,
+          tale.wiiwareNote ?? '',
+        ].join(' '),
         badge: 'Tale',
       }),
     );
@@ -86,7 +119,9 @@ function buildCoreSearchDocs(): SearchDoc[] {
   for (const stop of WALKTHROUGH_STOPS) {
     const pickupText = stop.pickups.map((p) => `${p.name} ${p.location}`).join(' ');
     const enemyText = stop.inlineEnemies.join(' ');
-    const bossText = stop.boss ? `${stop.boss.name} ${stop.boss.spoilerAlias ?? ''} ${stop.boss.rewards}` : '';
+    const bossText = stop.boss
+      ? `${stop.boss.spoilerAlias ? `[[SPOILER:${stop.boss.spoilerAlias}|${stop.boss.name}]]` : stop.boss.name} ${stop.boss.rewards}`
+      : '';
     docs.push(
       createSearchDoc({
         id: `search-wt-${stop.id}`,
@@ -96,8 +131,7 @@ function buildCoreSearchDocs(): SearchDoc[] {
         tab: 'walkthrough',
         targetId: stop.id,
         rawKeywords: [
-          stop.title,
-          stop.spoilerTitle ?? '',
+          stop.spoilerTitle ? `[[SPOILER:${stop.spoilerTitle}|${stop.title}]]` : stop.title,
           stop.taleLabel,
           stop.area,
           stop.summary,
@@ -168,7 +202,10 @@ function buildCoreSearchDocs(): SearchDoc[] {
       item.id === 'sb-creator' ? 'Final Boss: The Creator (Bottommost Depths)' : item.label;
     const rawSpoilerSafeTitle =
       item.id === 'sb-creator' ? 'Final Boss (Bottommost Depths)' : item.label;
-    const extraKeywords = item.id === 'sb-creator' ? ' the creator final boss bottommost depths' : '';
+    const extraKeywords =
+      item.id === 'sb-creator'
+        ? ' [[SPOILER:final boss|the creator]] final boss bottommost depths'
+        : '';
 
     docs.push(
       createSearchDoc({
@@ -203,7 +240,8 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
     import('./bandsEndgameData'),
     import('./achievementsData'),
     import('./encyclopediaData'),
-  ]).then(([moonTails, bandsEndgame, achievements, encyclopedia]) => {
+    import('./bestiaryCatalog'),
+  ]).then(([moonTails, bandsEndgame, achievements, encyclopedia, bestiaryCatalog]) => {
     const docs: SearchDoc[] = [];
 
     for (const phase of moonTails.MOON_PHASES) {
@@ -250,9 +288,13 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
           rawSubtitle: `${hero.originLabel} • ${hero.role}`,
           tab: 'bands',
           targetId: hero.id,
-          rawKeywords: [hero.name, hero.spoilerAlias ?? '', hero.originLabel, hero.role, ...hero.commands, hero.unlockNote].join(
-            ' ',
-          ),
+        rawKeywords: [
+          hero.spoilerAlias ? `[[SPOILER:${hero.spoilerAlias}|${hero.name}]]` : hero.name,
+          hero.originLabel,
+          hero.role,
+          ...hero.commands,
+          hero.unlockNote,
+        ].join(' '),
           badge: 'Character',
         }),
       );
@@ -285,8 +327,7 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
           tab: 'endgame',
           targetId: boss.id,
           rawKeywords: [
-            boss.name,
-            boss.spoilerAlias ?? '',
+            boss.spoilerAlias ? `[[SPOILER:${boss.spoilerAlias}|${boss.name}]]` : boss.name,
             boss.location,
             boss.hpVerified ?? '',
             boss.unlockOrRequirement,
@@ -326,8 +367,7 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
           tab: 'codex',
           targetId: enemy.id,
           rawKeywords: [
-            enemy.name,
-            enemy.spoilerAlias ?? '',
+            enemy.spoilerAlias ? `[[SPOILER:${enemy.spoilerAlias}|${enemy.name}]]` : enemy.name,
             enemy.location,
             enemy.weaknesses,
             enemy.dropsOrSteal,
@@ -336,6 +376,66 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
             ...enemy.taleLabels,
           ].join(' '),
           badge: 'Bestiary',
+        }),
+      );
+    }
+
+    for (const e3d of bestiaryCatalog.BESTIARY_3D_621) {
+      const slotNum = `#${String(e3d.number).padStart(3, '0')}`;
+      docs.push(
+        createSearchDoc({
+          id: `search-b3d-${e3d.id}`,
+          rawTitle: `${slotNum} ${e3d.name} (${e3d.taleLabel})`,
+          rawSpoilerSafeTitle: e3d.spoilerAlias
+            ? `${slotNum} ${e3d.spoilerAlias} (${e3d.taleLabel})`
+            : `${slotNum} ${e3d.name} (${e3d.taleLabel})`,
+          rawSubtitle: `3D Bestiary • ${e3d.location}${e3d.moonPhase ? ` • ${e3d.moonPhase} Moon` : ''}`,
+          tab: 'codex',
+          targetId: e3d.id,
+          rawKeywords: [
+            slotNum,
+            `#${e3d.number}`,
+            e3d.spoilerAlias ? `[[SPOILER:${e3d.spoilerAlias}|${e3d.name}]]` : e3d.name,
+            e3d.taleLabel,
+            e3d.location,
+            e3d.weaknesses,
+            e3d.dropsOrSteal,
+            e3d.moonPhase ? `${e3d.moonPhase} moon` : '',
+            e3d.missable ? 'missable' : '',
+            e3d.missableNote ?? '',
+            e3d.note ?? '',
+            '3d bestiary',
+          ].join(' '),
+          badge: '3D Bestiary',
+        }),
+      );
+    }
+
+    for (const e2d of bestiaryCatalog.BESTIARY_2D_363) {
+      const numCode = `#${String(e2d.number).padStart(3, '0')}`;
+      docs.push(
+        createSearchDoc({
+          id: `search-b2d-${e2d.id}`,
+          rawTitle: `${numCode} ${e2d.name}`,
+          rawSpoilerSafeTitle: e2d.spoilerAlias ? `${numCode} ${e2d.spoilerAlias}` : `${numCode} ${e2d.name}`,
+          rawSubtitle: `2D PSP/Wii • HP ${e2d.hp} • ${e2d.location}`,
+          tab: 'codex',
+          targetId: e2d.id,
+          rawKeywords: [
+            numCode,
+            `#${e2d.number}`,
+            e2d.spoilerAlias ? `[[SPOILER:${e2d.spoilerAlias}|${e2d.name}]]` : e2d.name,
+            ...e2d.taleLabels,
+            e2d.location,
+            e2d.weaknesses,
+            e2d.dropsOrSteal,
+            e2d.moonPhase ? `${e2d.moonPhase} moon` : '',
+            e2d.editionTag === 'psp-only' ? 'psp lost babil' : '',
+            e2d.removedIn3d ? '2d only challenge dungeon retro' : '',
+            e2d.note ?? '',
+            '2d bestiary psp wiiware',
+          ].join(' '),
+          badge: e2d.editionTag === 'psp-only' ? '2D PSP' : '2D Bestiary',
         }),
       );
     }
@@ -433,7 +533,12 @@ export function mergeSearchDocs(core: SearchDoc[], extended: SearchDoc[]): Searc
   return merged;
 }
 
-export function searchDocs(docs: SearchDoc[], query: string, limit = 24): SearchDoc[] {
+export function searchDocs(
+  docs: SearchDoc[],
+  query: string,
+  limit = 24,
+  spoilerSafe = false,
+): SearchDoc[] {
   const trimmed = query.trim().toLowerCase();
   if (!trimmed) return docs.slice(0, limit);
 
@@ -441,9 +546,15 @@ export function searchDocs(docs: SearchDoc[], query: string, limit = 24): Search
   const scored: { doc: SearchDoc; score: number }[] = [];
 
   for (const doc of docs) {
-    const titleLower = doc._titleLower ?? doc.title.toLowerCase();
-    const subtitleLower = doc._subtitleLower ?? doc.subtitle.toLowerCase();
-    const keywordsLower = doc._keywordsLower ?? doc.keywords;
+    const titleLower = spoilerSafe
+      ? (doc._safeTitleLower ?? (doc.spoilerSafeTitle ?? doc.title).toLowerCase())
+      : (doc._titleLower ?? doc.title.toLowerCase());
+    const subtitleLower = spoilerSafe
+      ? (doc._safeSubtitleLower ?? (doc.spoilerSafeSubtitle ?? doc.subtitle).toLowerCase())
+      : (doc._subtitleLower ?? doc.subtitle.toLowerCase());
+    const keywordsLower = spoilerSafe
+      ? (doc._safeKeywordsLower ?? doc.keywords)
+      : (doc._keywordsLower ?? doc.keywords);
     let score = 0;
     let matchedAll = true;
 

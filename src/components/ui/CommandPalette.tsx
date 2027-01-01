@@ -65,8 +65,8 @@ export function CommandPalette({
 
   const results = useMemo(() => {
     if (!query.trim()) return allDocs.slice(0, 12);
-    return searchDocs(allDocs, query, 20);
-  }, [allDocs, query]);
+    return searchDocs(allDocs, query, 20, spoilerSafe);
+  }, [allDocs, query, spoilerSafe]);
 
   useEffect(() => {
     setActiveIndex(0);

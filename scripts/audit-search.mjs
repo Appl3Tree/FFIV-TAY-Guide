@@ -41,12 +41,44 @@ try {
     'Rubicante',
     'Shiva',
     'Dualcast',
+    'Noctiluca',
+    'Marquis Malboro',
+    'Sorceress',
+    'Lunar Dragon',
+    'Wraith',
+    'Omega',
+    'Quarto Puppet',
+    'Leshy',
+    "Giant's Right Arm",
   ];
 
   const failures = [];
   for (const q of playerQueries) {
     if (searchDocs(allDocs, q, 5).length === 0) {
       failures.push(`Zero search results for: ${q}`);
+    }
+  }
+
+  for (const secret of [
+    'Maenad',
+    'The Creator',
+    'Creator1',
+    "Zeromus's Malice",
+    'Zeromus',
+    'Golbez',
+  ]) {
+    const safeHits = searchDocs(allDocs, secret, 5, true);
+    if (safeHits.length > 0) {
+      failures.push(`Spoiler leaked under spoilerSafe=true for "${secret}": ${safeHits[0].id}`);
+    }
+  }
+
+  for (const phrase of ['dark kain', 'dark knight cecil']) {
+    for (const doc of allDocs) {
+      const safeBlob = `${doc._safeTitleLower ?? ''} ${doc._safeSubtitleLower ?? ''} ${doc._safeKeywordsLower ?? ''}`;
+      if (safeBlob.includes(phrase)) {
+        failures.push(`Spoiler phrase "${phrase}" leaked in safe search fields: ${doc.id}`);
+      }
     }
   }
 

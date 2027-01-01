@@ -60,6 +60,7 @@ export default defineConfig({
           (dep) =>
             !dep.includes('firebase') &&
             !dep.includes('encyclopedia-reference') &&
+            !dep.includes('bestiary-catalog') &&
             !dep.includes('achievements-data') &&
             !dep.includes('moon-tails-data') &&
             !dep.includes('bands-endgame-data'),
@@ -73,6 +74,9 @@ export default defineConfig({
           }
           if (id.includes('src/data/encyclopediaData')) {
             return 'encyclopedia-reference';
+          }
+          if (id.includes('src/data/bestiaryCatalog')) {
+            return 'bestiary-catalog';
           }
           if (id.includes('src/data/achievementsData')) {
             return 'achievements-data';

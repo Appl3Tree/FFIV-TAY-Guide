@@ -75,6 +75,7 @@ export function App() {
   const [authOpen, setAuthOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [focusedId, setFocusedId] = useState<string | null>(null);
+  const [focusSeq, setFocusSeq] = useState(0);
   const shellRef = useRef<HTMLDivElement | null>(null);
   const mobileCloseBtnRef = useRef<HTMLButtonElement | null>(null);
   const mobilePrevFocusRef = useRef<HTMLElement | null>(null);
@@ -160,12 +161,15 @@ export function App() {
       setActiveTab(tab);
       setMobileMenuOpen(false);
       setFocusedId(targetId ?? null);
+      if (targetId) setFocusSeq((s) => s + 1);
       if (!targetId) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     },
     [setActiveTab],
   );
+
+  const handleClearFocus = useCallback(() => setFocusedId(null), []);
 
   const handleJumpToTale = useCallback(
     (taleId: TaleId) => {
@@ -276,7 +280,7 @@ export function App() {
         <div className="lunar-topbar hidden border-b border-[var(--border-subtle)] lg:block">
           <nav
             aria-label="Primary guide sections"
-            className="mx-auto flex max-w-7xl items-center gap-0.5 overflow-x-auto px-4 py-2"
+            className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-0.5 gap-y-1 px-4 py-2"
           >
             {NAV_TABS.map((tab) => {
               const active = guide.companion.activeTab === tab.id;
@@ -403,6 +407,8 @@ export function App() {
                 editionMode={guide.state.preferences.editionMode}
                 spoilerSafe={guide.state.preferences.spoilerSafe}
                 focusedId={focusedId}
+                focusSeq={focusSeq}
+                onClearFocus={handleClearFocus}
               />
             )}
 

@@ -38,7 +38,7 @@ for (const file of walk(srcDir)) {
 for (const coreFile of ['src/data/trackables.ts', 'src/data/searchIndex.ts']) {
   const content = fs.readFileSync(path.join(root, coreFile), 'utf8');
   const staticImportRe =
-    /^import\s+(?!type\b).*from\s+['"]\.\/(moonTailsData|bandsEndgameData|achievementsData|encyclopediaData)['"]/m;
+    /^import\s+(?!type\b).*from\s+['"]\.\/(moonTailsData|bandsEndgameData|achievementsData|encyclopediaData|bestiaryCatalog)['"]/m;
   if (staticImportRe.test(content)) {
     fail(`Static import of lazy data module detected in ${coreFile}`);
   }
@@ -58,6 +58,7 @@ try {
         export * from './src/data/bandsEndgameData.ts';
         export * from './src/data/achievementsData.ts';
         export * from './src/data/encyclopediaData.ts';
+        export * from './src/data/bestiaryCatalog.ts';
         export * from './src/data/trackables.ts';
       `,
       resolveDir: root,
@@ -91,6 +92,62 @@ try {
   if (mod.BAND_ABILITIES.length < 25) errors.push(`Expected >=25 Bands, got ${mod.BAND_ABILITIES.length}`);
   if (mod.STEAM_ACHIEVEMENTS.length !== 50) errors.push(`Expected 50 Steam achievements, got ${mod.STEAM_ACHIEVEMENTS.length}`);
   if (mod.CHALLENGE_DUNGEONS_2D.length < 9) errors.push(`Expected >=9 2D Challenge Dungeons, got ${mod.CHALLENGE_DUNGEONS_2D.length}`);
+
+  // Verify full numbered 2D (#001-#363) & 3D (621 slots across 10 Tales) Bestiary catalogs
+  if (mod.BESTIARY_2D_363.length !== 363) {
+    errors.push(`Expected 363 2D PSP Bestiary entries, got ${mod.BESTIARY_2D_363.length}`);
+  }
+  const seen2d = new Set();
+  let pspOnlyCount = 0;
+  for (let i = 0; i < mod.BESTIARY_2D_363.length; i++) {
+    const e = mod.BESTIARY_2D_363[i];
+    if (e.number !== i + 1) errors.push(`2D Bestiary sequence mismatch at index ${i}: got #${e.number}`);
+    if (seen2d.has(e.id)) errors.push(`Duplicate 2D Bestiary ID: ${e.id}`);
+    seen2d.add(e.id);
+    if (!e.name || !e.location || !e.hp || !e.weaknesses || !e.dropsOrSteal) {
+      errors.push(`Incomplete 2D Bestiary entry: ${e.id}`);
+    }
+    if (e.enemyType === '?') errors.push(`Raw '?' enemyType on ${e.id}`);
+    if (/scripted\/hatches/.test(e.dropsOrSteal) && e.name !== 'Mystery Egg') {
+      errors.push(`Misused scripted/hatches on non-egg ${e.id}`);
+    }
+    if (e.editionTag === 'psp-only') pspOnlyCount++;
+  }
+  if (pspOnlyCount !== 11) errors.push(`Expected 11 PSP-only Lost Babil entries, got ${pspOnlyCount}`);
+
+  if (mod.BESTIARY_3D_621.length !== 621) {
+    errors.push(`Expected 621 3D per-Tale Bestiary slots, got ${mod.BESTIARY_3D_621.length}`);
+  }
+  const expected3d = {
+    ceodore: 54, rydia: 48, yang: 40, palom: 46, edge: 57,
+    porom: 50, edward: 30, kain: 54, lunarians: 51, crystals: 191,
+  };
+  const counts3d = {};
+  const seen3d = new Set();
+  for (const e of mod.BESTIARY_3D_621) {
+    if (seen3d.has(e.id)) errors.push(`Duplicate 3D Bestiary ID: ${e.id}`);
+    seen3d.add(e.id);
+    const nextNum = (counts3d[e.taleId] ?? 0) + 1;
+    if (e.number !== nextNum) errors.push(`3D Bestiary sequence mismatch on ${e.id}: expected #${nextNum}, got #${e.number}`);
+    counts3d[e.taleId] = nextNum;
+    if (
+      !e.name ||
+      !e.location ||
+      e.location.length < 5 ||
+      /^B\d+/.test(e.location) ||
+      /^Location:?$/i.test(e.location) ||
+      /Trap Door east/i.test(e.location) ||
+      /^(Near |North of |Front of )/i.test(e.location)
+    ) {
+      errors.push(`Invalid 3D Bestiary location on ${e.id}: ${e.location}`);
+    }
+    if (/scripted\/hatches/.test(e.dropsOrSteal) && e.name !== 'Mystery Egg') {
+      errors.push(`Misused scripted/hatches on non-egg ${e.id}`);
+    }
+  }
+  for (const [tid, want] of Object.entries(expected3d)) {
+    if (counts3d[tid] !== want) errors.push(`3D Bestiary ${tid} count ${counts3d[tid]} != ${want}`);
+  }
 
   const bestiaryNames = new Set(mod.BESTIARY_ENTRIES.map((b) => b.name));
   for (const stop of mod.WALKTHROUGH_STOPS) {
@@ -139,6 +196,7 @@ try {
     const indexHtml = fs.readFileSync(path.join(root, 'dist', 'index.html'), 'utf8');
     for (const chunkPrefix of [
       'encyclopedia-reference',
+      'bestiary-catalog',
       'achievements-data',
       'moon-tails-data',
       'bands-endgame-data',
@@ -163,7 +221,7 @@ try {
   }
 
   console.log(
-    `[audit:data] PASS — ${mod.ALL_TRACKABLE_IDS.length} trackables, ${mod.WALKTHROUGH_STOPS.length} stops across 10 Tales, ${mod.MISSABLE_CUTOFFS.length} missables, ${mod.TAIL_TRADES.length} Tails, ${mod.SMALL_TAIL_SPOTS.length} Small Tails, ${mod.LUSTFUL_LALI_HO_SPOTS.length} Lali-Hos, ${mod.ADAMANTITE_3D_SPOTS.length} Adamantite, ${mod.PLAYABLE_CHARACTERS.length} Heroes, ${mod.BAND_ABILITIES.length} Bands, ${mod.SUPERBOSSES.length} Superbosses, ${mod.BESTIARY_ENTRIES.length} Bestiary, ${mod.ARMORY_ITEMS.length} Armory, ${mod.REGIONAL_SHOPS.length} Shops, ${mod.STEAM_ACHIEVEMENTS.length} Achievements, 0 inline styles, 0 unsafe sinks.`,
+    `[audit:data] PASS — ${mod.ALL_TRACKABLE_IDS.length} trackables, ${mod.WALKTHROUGH_STOPS.length} stops across 10 Tales, ${mod.MISSABLE_CUTOFFS.length} missables, ${mod.TAIL_TRADES.length} Tails, ${mod.SMALL_TAIL_SPOTS.length} Small Tails, ${mod.LUSTFUL_LALI_HO_SPOTS.length} Lali-Hos, ${mod.ADAMANTITE_3D_SPOTS.length} Adamantite, ${mod.PLAYABLE_CHARACTERS.length} Heroes, ${mod.BAND_ABILITIES.length} Bands, ${mod.SUPERBOSSES.length} Superbosses, ${mod.BESTIARY_ENTRIES.length} curated + ${mod.BESTIARY_3D_621.length} 3D slots + ${mod.BESTIARY_2D_363.length} 2D Bestiary, ${mod.ARMORY_ITEMS.length} Armory, ${mod.REGIONAL_SHOPS.length} Shops, ${mod.STEAM_ACHIEVEMENTS.length} Achievements, 0 inline styles, 0 unsafe sinks.`,
   );
 } finally {
   fs.rmSync(tempDir, { recursive: true, force: true });
